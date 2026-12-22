@@ -21,7 +21,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;line-height:1.6}
 a{color:var(--teal)}
-.wrap{max-width:960px;margin:0 auto;padding:20px 18px 48px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 56px}
 .top{padding:28px 0 8px}
 .eyebrow{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--teal);text-transform:uppercase}
 h1{font-size:38px;line-height:1.05;margin:10px 0 10px;letter-spacing:-.02em;font-weight:900}
@@ -127,100 +127,76 @@ summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--teal)}
 .setlist{display:grid;gap:10px;margin-top:14px}
 .scriptbox{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-wrap;margin-top:12px}
 .guide li{margin-bottom:6px}
+
+/* --- シンプルメニュー 2026-12-22 --- */
+.menu-hero{padding:26px 2px 6px}
+.menu-hero h1{font-size:34px;margin:6px 0 8px}
+.menu-guide{font-size:15px;color:var(--muted);margin:0;line-height:1.7}
+.today-card{display:block;width:100%;text-align:left;border:0;cursor:pointer;background:var(--teal);color:#fff;border-radius:22px;padding:24px;margin:22px 0 14px;box-shadow:0 10px 28px rgba(14,107,94,.18)}
+.today-card .label{font-size:11px;font-weight:900;letter-spacing:.14em;opacity:.85}
+.today-card strong{display:block;font-size:27px;line-height:1.25;margin:6px 0 4px}
+.today-card span{font-size:14px;opacity:.9}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:560px){.menu-grid{grid-template-columns:1fr}.menu-hero h1{font-size:30px}.today-card strong{font-size:24px}}
+.menu-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;color:var(--ink);min-height:92px}
+.menu-card:active{transform:scale(.99)}
+.menu-icon{font-size:27px;line-height:1;flex:0 0 42px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--teal2);border-radius:13px}
+.menu-card strong{display:block;font-size:17px;line-height:1.35}
+.menu-card small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:3px}
+.menu-card .time{margin-left:auto;flex:0 0 auto;color:var(--teal);font-size:12px;font-weight:900;background:var(--teal2);padding:5px 8px;border-radius:999px}
+.help-link{border:0;background:transparent;color:var(--teal);font-weight:800;font-size:14px;padding:10px 2px;cursor:pointer}
+.backbar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:10px 0}
+.backbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+.helpbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--teal);font-size:18px;font-weight:900;cursor:pointer;flex:0 0 auto}
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,15,22,.55);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.modal{background:var(--surface);color:var(--ink);width:100%;max-width:680px;max-height:86vh;overflow:auto;border-radius:22px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+@media(min-width:640px){.modal-backdrop{align-items:center}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
+.modal h2{font-size:22px;margin:0;line-height:1.35}
+.modal h3{font-size:16px;margin:20px 0 6px}
+.modal p,.modal li{font-size:14.5px;line-height:1.75}
+.modal ul,.modal ol{padding-left:22px}
+.modal-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer;flex:0 0 auto}
+body.modal-open{overflow:hidden}
+.choice-card{width:100%;text-align:left}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <!-- HOME -->
+  <!-- HOME / MENU -->
   <div id="view-home">
-    <div class="top">
-      <div class="eyebrow">Eiken Grade 2 • All Skills</div>
-      <h1>英検2級<br><span>All-Skills Drill</span></h1>
-      <p class="lead">2級は高校卒業レベル（CEFR B1）。本番はリーディング31問（短文17・長文空所6・内容一致8）、ライティング2題（要約45〜55語＋意見英作文80〜100語）、リスニング30問（会話15＋文15・放送1回）、スピーキング面接です。このドリルは過去問の形式と頻出テーマ・頻出語を踏まえたオリジナル問題で、全技能を練習できます。</p>
-      <div class="stats">
-        <span class="pill">語彙 <b>184語・表現</b></span>
-        <span class="pill">長文 <b>4セット</b></span>
-        <span class="pill">リスニング <b>8問</b></span>
-        <span class="pill">ライティング <b>要約6＋英作文6</b></span>
-        <span class="pill">Speaking <b>12カード</b></span>
-      </div>
-      <div class="note">💡 2月受験までの使い方の目安：平日は語彙10問＋リスニング2問（約20分）、週2回は長文1セットかライティング1題、週末にSpeakingカード3枚。全部を毎日やる必要はありません。弱い技能を少し多めに回すのが近道です。本物の過去問は<a href="https://www.eiken.or.jp/eiken/exam/grade_2/" target="_blank" rel="noopener">英検公式サイト「2級の過去問・試験内容」</a>で直近3回分が公開されています。</div>
-      <div class="note" id="study-log">学習ログ：まだ記録がありません。ドリルを解くとここにたまります（この端末内だけ）。</div>
-      <div class="navgrid">
-        <button class="navbtn" onclick="showSection('reading')"><strong>📖 長文読解（大問2・3形式）</strong><span>空所補充は接続表現、内容一致は言い換えがカギ。タイマー付き4セット</span></button>
-        <button class="navbtn" onclick="showSection('listening')"><strong>🎧 リスニング（第1部・第2部形式）</strong><span>会話4問＋文4問。最後の発言と言い換えに注意。音声読み上げ付き</span></button>
-        <button class="navbtn" onclick="showSection('writing')"><strong>✍️ ライティング（要約＋意見英作文）</strong><span>型テンプレートと頻出トピック。書いた文はコピーして添削に出せる</span></button>
-        <button class="navbtn" onclick="showSection('speaking')"><strong>🗣️ Speaking Q&amp;A（面接No.1〜4形式）</strong><span>考える時間タイマー＋型ヒント＋模範解答。12カード</span></button>
-        <button class="navbtn" onclick="showSection('official')"><strong>🏁 公式過去問で実戦</strong><span>公式サイトの過去問PDF・音源へのリンク＋タイマー＋自己採点シート</span></button>
-        <button class="navbtn" onclick="retrySavedMissed()"><strong>🔁 保存した苦手だけ復習</strong><span>語彙ドリルで間違えた語がこの端末にたまります</span></button>
-        <button class="navbtn" onclick="startMock()"><strong>⏱️ 本番形式チャレンジ（筆記）</strong><span>語彙17問→長文→要約→英作文を本番の順で。85分の時間配分練習</span></button>
-        <button class="navbtn" onclick="startDaily10()"><strong>📅 今日の10問</strong><span>日付で決まる語彙4択10問。毎日少しずつ</span></button>
-        <a class="navbtn" style="text-decoration:none;display:block" href="https://startoo.co/english/156955/" target="_blank" rel="noopener"><strong>🔗 すたぺんドリル（外部）</strong><span>過去問形式のオリジナル問題350問・本番形式6セット（筆記のみ）。量をこなしたい日に</span></a>
-      </div>
+    <div class="menu-hero">
+      <div class="eyebrow">Eiken Grade 2</div>
+      <h1>英検2級ドリル</h1>
+      <p class="menu-guide">まずは「今日の10問」から。終わったら、苦手な分野を1つ選んでください。</p>
+      <button class="help-link" onclick="openHelp('plan')">？ 学習の進め方を見る</button>
     </div>
 
-    <div class="grid">
-      <div class="card primary">
-        <div style="font-size:11px;letter-spacing:.12em;font-weight:800;opacity:.7">RECOMMENDED — 書けるようにする</div>
-        <h2 style="margin-top:8px">単語タイピング<br>意味 → 英語で答える</h2>
-        <p>日本語の意味を見て、英単語・熟語をキーボードで入力。大文字・小文字は区別しません。2級頻出語をランダムで出題します。</p>
-        <div class="mini-grid">
-          <button class="mini" onclick="startQuiz('typing',10)"><strong>10問</strong><span>サクッと確認</span></button>
-          <button class="mini" onclick="startQuiz('typing',20)"><strong>20問</strong><span>しっかり定着</span></button>
-        </div>
-        <button class="btn light" onclick="startQuiz('typing',184)">全184問に挑戦する →</button>
-      </div>
+    <button class="today-card" onclick="startDaily10()">
+      <span class="label">おすすめ・まずはここから</span>
+      <strong>今日の10問</strong>
+      <span>語彙4択10問 ・ 約5分 →</span>
+    </button>
 
-      <div style="display:grid;gap:14px">
-        <div class="card">
-          <h2>本番形式・4択 空所補充</h2>
-          <p>大問1と同じ形式。英文の空所に入る語を選ぶ練習です。文脈で覚えるので、長文でも迷いにくくなります。</p>
-          <button class="btn" onclick="startQuiz('choice',20)">4択 20問をはじめる</button>
-          <button class="btn secondary" onclick="startQuiz('choice',184)">4択 全184問</button>
-        </div>
-        <div class="card">
-          <h2>分野別に絞る</h2>
-          <p>苦手なまとまりだけ繰り返せます。</p>
-          <div class="mini-grid">
-            <button class="mini" onclick="startFiltered('choice','phrase')"><strong>熟語だけ</strong><span>44表現・4択</span></button>
-            <button class="mini" onclick="startFiltered('typing','word')"><strong>単語だけ</strong><span>140語・タイピング</span></button>
-            <button class="mini" onclick="startFiltered('choice','env')"><strong>社会・環境・科学</strong><span>4択で確認</span></button>
-            <button class="mini" onclick="startFiltered('choice','school')"><strong>日常・学術</strong><span>4択で確認</span></button>
-          </div>
-        </div>
-      </div>
+    <div class="menu-grid" aria-label="分野別メニュー">
+      <button class="menu-card" onclick="showSection('vocab')"><span class="menu-icon">🔤</span><span><strong>単語・熟語</strong><small>タイピング、4択、単語リスト</small></span><span class="time">5〜20分</span></button>
+      <button class="menu-card" onclick="showSection('reading')"><span class="menu-icon">📖</span><span><strong>長文</strong><small>空所補充と内容一致・4セット</small></span><span class="time">15〜25分</span></button>
+      <button class="menu-card" onclick="showSection('listening')"><span class="menu-icon">🎧</span><span><strong>リスニング</strong><small>会話と文・音声付き8問</small></span><span class="time">1問2分</span></button>
+      <button class="menu-card" onclick="showSection('writing')"><span class="menu-icon">✍️</span><span><strong>ライティング</strong><small>要約と意見英作文・AI採点</small></span><span class="time">15〜25分</span></button>
+      <button class="menu-card" onclick="showSection('speaking')"><span class="menu-icon">🗣️</span><span><strong>Speaking</strong><small>面接Q&amp;A・12カード</small></span><span class="time">1枚3分</span></button>
+      <button class="menu-card" onclick="startMock()"><span class="menu-icon">⏱️</span><span><strong>本番チャレンジ</strong><small>語彙→長文→ライティング</small></span><span class="time">85分目安</span></button>
+      <button class="menu-card" onclick="showSection('official')"><span class="menu-icon">🏁</span><span><strong>公式過去問</strong><small>公式PDF・音源と自己採点</small></span><span class="time">実戦</span></button>
+      <button class="menu-card" onclick="showSection('log')"><span class="menu-icon">📈</span><span><strong>学習ログ・苦手復習</strong><small>記録の確認と間違えた語の復習</small></span><span class="time">確認</span></button>
     </div>
 
-    <div class="section">
-      <h3>単語リスト — まず眺めてからドリルへ</h3>
-      <div class="word-tools">
-        <input class="search" id="search" placeholder="英語・日本語で検索（例：consequence / 結果）" oninput="renderList()">
-        <button class="chip active" data-f="all" onclick="setFilter(this)">すべて</button>
-        <button class="chip" data-f="word" onclick="setFilter(this)">単語</button>
-        <button class="chip" data-f="phrase" onclick="setFilter(this)">熟語</button>
-        <button class="chip" data-f="env" onclick="setFilter(this)">社会・環境・科学</button>
-        <button class="chip" data-f="daily" onclick="setFilter(this)">日常・学術</button>
-      </div>
-      <div class="wordlist" id="wordlist"></div>
-      <p style="font-size:12px;color:var(--muted);margin-top:10px">例文の日本語訳はタップ／ホバーではなく、最初から表示しています。意味→例文の順で声に出して読むと定着しやすくなります。</p>
-    </div>
-
-    <div class="section card" style="background:var(--surface2)">
-      <h3 style="margin-top:0">このドリルの使い方（3ステップ）</h3>
-      <ol style="margin:8px 0 0 18px;padding:0;font-size:14px">
-        <li><b>タイピングで「書ける」か確認</b> — 分からなかった語は、その場で例文ごと覚え直す</li>
-        <li><b>4択で「文脈で使える」か確認</b> — 本番の大問1対策。消去法も練習になる</li>
-        <li><b>間違えた問題だけ再挑戦</b> — 結果画面から「苦手だけ」ボタンで、その回のミスだけを繰り返せる</li>
-      </ol>
-    </div>
-    <div class="footer">収録語は英検2級の頻出範囲（高校卒業程度・CEFR B1相当）から、社会・環境・科学・学術・日常生活などのテーマで選んでいます。問題・例文・長文・スクリプトは、過去問の形式と頻出傾向を踏まえてこのドリル用に作成したオリジナルです（過去問の転載ではありません）。英検®は公益財団法人 日本英語検定協会の登録商標です。</div>
+    <div class="footer">問題は過去問の形式と頻出傾向を踏まえたオリジナルです。英検®は公益財団法人 日本英語検定協会の登録商標です。</div>
   </div>
 
   <div id="view-section" class="hidden"></div>
 
   <!-- QUIZ -->
   <div id="view-quiz" class="hidden">
-    <button class="chip" onclick="goHome()">← ホームに戻る</button>
+    <button class="chip" onclick="goHome()">← メニューへ</button>
     <div style="height:14px"></div>
     <div class="quiz-head">
       <strong id="q-title">タイピング</strong>
@@ -240,10 +216,18 @@ summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--teal)}
       <div id="r-missed" style="text-align:left;margin-top:18px"></div>
       <div class="actions" style="justify-content:center;flex-wrap:wrap">
         <button class="btn" style="width:auto" id="btn-retry-missed" onclick="retryMissed()">苦手だけもう一度</button>
-        <button class="btn secondary" style="width:auto" onclick="goHome()">ホームに戻る</button>
+        <button class="btn secondary" style="width:auto" onclick="goHome()">メニューへ</button>
         <button class="btn amber" style="width:auto;display:none" id="btn-mock-next" onclick="mockNext()">本番形式：次へ（長文）→</button>
       </div>
     </div>
+  </div>
+</div>
+
+<div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title" onclick="if(event.target===this)closeHelp()">
+  <div class="modal">
+    <div class="modal-head"><h2 id="help-title">説明</h2><button class="modal-close" onclick="closeHelp()" aria-label="閉じる">×</button></div>
+    <div id="help-body"></div>
+    <button class="btn" onclick="closeHelp()">閉じる</button>
   </div>
 </div>
 
@@ -454,7 +438,8 @@ let listFilter='all';
 function setFilter(el){ document.querySelectorAll('.chip[data-f]').forEach(c=>c.classList.remove('active')); el.classList.add('active'); listFilter=el.dataset.f; renderList(); }
 function catLabel(c){ return c==='env'?'社会・環境・科学':'日常・学術'; }
 function renderList(){
-  const q=(document.getElementById('search').value||'').trim().toLowerCase();
+  const searchEl=document.getElementById('search'); if(!searchEl||!document.getElementById('wordlist')) return;
+  const q=(searchEl.value||'').trim().toLowerCase();
   const box=document.getElementById('wordlist');
   const items=VOCAB.filter(v=>{
     if(listFilter==='word' && v.type!=='word') return false;
@@ -480,7 +465,7 @@ let quiz={mode:'typing',list:[],idx:0,score:0,missed:[],answered:false,choices:[
 
 function shuffle(a){ const x=[...a]; for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; }
 function show(id){ ['view-home','view-quiz','view-result','view-section'].forEach(v=>document.getElementById(v).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
-function goHome(){ if(typeof stopSectionTimer==='function') stopSectionTimer(); show('view-home'); }
+function goHome(){ if(typeof stopSectionTimer==='function') stopSectionTimer(); if(location.hash) history.pushState(null,'',location.pathname+location.search); show('view-home'); }
 
 function startQuiz(mode,n){
   const pool=shuffle(VOCAB).slice(0, Math.min(n, VOCAB.length));
@@ -945,21 +930,25 @@ function showSection(name){
   ['view-home','view-quiz','view-result'].forEach(v=>document.getElementById(v).classList.add('hidden'));
   const box=document.getElementById('view-section'); box.classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
-  if(name==='reading') renderReadingHome(box);
+  if(location.hash!=='#'+name) history.pushState(null,'','#'+name);
+  if(name==='vocab') renderVocabHome(box);
+  else if(name==='reading') renderReadingHome(box);
   else if(name==='listening') renderListeningHome(box);
   else if(name==='writing') renderWritingHome(box);
   else if(name==='speaking') renderSpeakingHome(box);
   else if(name==='official') renderOfficial(box);
+  else if(name==='log') renderLogHome(box);
 }
-function sectionHead(title, sub){
-  return '<button class="chip" onclick="stopSectionTimer();goHome()">← ホームに戻る</button><div style="height:14px"></div>'
-    +'<div class="qcard"><div style="font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--teal)">EIKEN GRADE 2</div>'
-    +'<h2 style="margin:6px 0 4px;font-size:24px">'+title+'</h2><p style="color:var(--muted);font-size:13.5px;margin:0">'+sub+'</p></div>';
+function sectionHead(title, sub, helpKey){
+  return '<div class="backbar"><button class="backbtn" onclick="stopSectionTimer();goHome()">← メニューへ</button>'
+    +(helpKey?'<button class="helpbtn" onclick="openHelp(\''+helpKey+'\')" aria-label="説明を見る">？</button>':'')
+    +'</div><div class="qcard"><h2 style="margin:0 0 4px;font-size:25px;line-height:1.3">'+title+'</h2>'
+    +(sub?'<p style="color:var(--muted);font-size:14px;margin:0">'+sub+'</p>':'')+'</div>';
 }
 
 // --- Reading ---
 function renderReadingHome(box){
-  box.innerHTML=sectionHead('長文読解','大問2（空所補充・6問）と大問3（内容一致・8問）の形式。空所は接続表現の向き、内容一致は「言い換え」と「過剰表現（only/always/never）」の消去がカギです。目安は大問2が15分、大問3が25分。')
+  box.innerHTML=sectionHead('長文','セットを選んでください。','reading')
    +'<div class="setlist">'+READING_SETS.map((s,i)=>'<button class="navbtn" onclick="openReading('+i+')"><strong>'+s.title+'</strong><span>'+s.kind+' ／ '+s.theme+' ／ '+s.questions.length+'問</span></button>').join('')+'</div>';
 }
 let readingState=null;
@@ -1006,7 +995,7 @@ function checkReading(){
 
 // --- Listening ---
 function renderListeningHome(box){
-  box.innerHTML=sectionHead('リスニング','第1部（会話15問）と第2部（文15問）の形式。本番は放送1回・解答10秒。先に選択肢を読んで質問を予想し、会話は最後の決定、文は「問題→行動→結果」を聞き取ります。正解は言い換えで出ることが多いです。')
+  box.innerHTML=sectionHead('リスニング','問題を選んでください。','listening')
    +'<div class="setlist">'+LISTENING_SETS.map((s,i)=>'<button class="navbtn" onclick="openListening('+i+')"><strong>'+s.part+'：'+s.scene+'</strong><span>音声を聞いて4択に答える</span></button>').join('')+'</div>';
 }
 let listeningState=null;
@@ -1074,14 +1063,11 @@ function checkListening(){
 
 // --- Writing ---
 function renderWritingHome(box){
-  box.innerHTML=sectionHead('ライティング','大問4・要約（45〜55語）と大問5・意見英作文（80〜100語、意見＋理由2つ）。POINTSは環境・費用・技術・健康の観点が頻出です。')
-   +'<div class="qcard" style="margin-top:14px"><h3 style="margin-top:0">型テンプレート</h3>'
-   +'<div class="template"><b>要約の型</b>：テーマ文 → メリット（First / Also）→ However, デメリット → 結論。自分の意見は書かない。本文の丸写しではなく言い換える。</div>'
-   +'<div class="template"><b>意見英作文の型</b>：I agree/disagree that ... . → First, 理由1. For example, ... . → Second, 理由2. → For these reasons, I believe ... .（4段落・80〜100語）</div>'
-   +'<div class="template"><b>使える表現</b>：As a result, / In addition, / On the other hand, / For instance, / It is important to ... / play an important role in ... / lead to ... / deal with ... / in order to ... / be responsible for ...</div></div>'
-   +'<div class="qcard" style="margin-top:14px"><h3 style="margin-top:0">自己チェック（採点の観点）</h3><ul class="guide" style="margin:8px 0 0 18px;padding:0;font-size:14px"><li><b>内容</b>：テーマ・メリット・デメリット（要約）／意見と理由2つ（英作文）が入っているか</li><li><b>構成</b>：First / Second / However / Therefore で流れが分かるか</li><li><b>語い</b>：同じ語の繰り返しを言い換えられているか</li><li><b>文法</b>：主語と動詞、時制、単数・複数が合っているか</li></ul><p class="hint">書いたら「ルール採点」で即時チェック、「AI採点」でGeminiの採点（準備中表示の間は未接続）、「添削用にコピー」してなぎに送ると、この4観点で添削します。量をこなしたい日は外部の<a href="https://apps.studystudio.jp/writing-review/summary-review/questions/grade-2" target="_blank" rel="noopener">要約予想問題23選（AI採点つき・外部）</a>もどうぞ。</p></div>'
-   +'<div class="setlist"><button class="navbtn" onclick="openWritingList(\'summary\')"><strong>要約 練習（6題）</strong><span>45〜55語・メリット/デメリット型</span></button>'
-   +'<button class="navbtn" onclick="openWritingList(\'opinion\')"><strong>意見英作文 練習（6題）</strong><span>80〜100語・頻出トピック＋POINTS付き</span></button></div>';
+  box.innerHTML=sectionHead('ライティング','書くものを選んでください。','writing')
+   +'<div class="setlist">'
+   +'<button class="menu-card choice-card" onclick="openWritingList(\'summary\')"><span class="menu-icon">📝</span><span><strong>要約</strong><small>45〜55語・6題</small></span><span class="time">15分</span></button>'
+   +'<button class="menu-card choice-card" onclick="openWritingList(\'opinion\')"><span class="menu-icon">💬</span><span><strong>意見英作文</strong><small>80〜100語・6題</small></span><span class="time">25分</span></button>'
+   +'</div><p class="hint" style="margin-top:16px">書いたあと、ルール採点とAI採点が使えます。型や採点基準は右上の「？」へ。</p>';
 }
 function openWritingList(kind){
   const box=document.getElementById('view-section');
@@ -1291,7 +1277,7 @@ function fallbackCopy(text,done){
 
 // --- Speaking ---
 function renderSpeakingHome(box){
-  box.innerHTML=sectionHead('Speaking Q&A','面接は音読＋質問4問（No.1パッセージ、No.2イラスト説明、No.3関連テーマの意見、No.4一般テーマの意見）。Q&Aが配点の大半です。まず結論、理由は2つ、が型です。')
+  box.innerHTML=sectionHead('Speaking','カードを選んで、声に出して答えてください。','speaking')
    +'<div class="setlist">'+SPEAKING_CARDS.map((s,i)=>'<button class="navbtn" onclick="openSpeaking('+i+')"><strong>'+s.type+'</strong><span>'+esc(s.q.slice(0,70))+'…</span></button>').join('')+'</div>';
 }
 let speakingState=null;
@@ -1315,11 +1301,10 @@ function startThinkTimer(){
 
 // --- 公式過去問で実戦 ---
 function renderOfficial(box){
-  box.innerHTML=sectionHead('公式過去問で実戦','英検公式サイトでは直近3回分の過去問PDF・リスニング音源・解答が公開されています。問題文は公式サイトで開いて解き、ここではタイマーと自己採点シートを使ってください。')
+  box.innerHTML=sectionHead('公式過去問','公式サイトで解いて、ここで自己採点します。','official')
    +'<div class="qcard" style="margin-top:14px">'
    +'<p style="margin-top:0"><a href="https://www.eiken.or.jp/eiken/exam/grade_2/" target="_blank" rel="noopener"><b>英検公式サイト「2級の過去問・試験内容」を開く →</b></a><br><span style="color:var(--muted);font-size:13px">過去問PDF・リスニング音源・解答、二次試験サンプル問題への導線があります。</span></p>'
    +'<p><a href="https://www.eiken.or.jp/eiken/exam/kakomon/2026-2-1ji_2kyu.pdf" target="_blank" rel="noopener"><b>2026年度第2回 一次試験 2級 問題PDF（公式）を開く →</b></a><br><span style="color:var(--muted);font-size:13px">前回受けた回と同じ時期の問題です。形式と難易度の確認、解き直しにどうぞ。解答・リスニング音源は上の公式ページから。</span></p>'
-   +'<div class="template"><b>解き方のコツ</b><br>・リーディング＋ライティング85分：大問1を15分、大問2を15分、大問3を25分、要約15分、英作文25分が目安。分からない問題に止まらない。<br>・リスニングは放送1回：選択肢を先読みして質問を予想。会話は最後の決定、文は理由と結果を聞く。<br>・採点後は、間違えた問題を「語彙／接続表現／言い換え／聞き取り」のどれで落としたか分けて記録すると、次にやることが決まります。</div>'
    +'<h3>自己採点シート</h3><p class="hint">自分の答えと、公式サイトの解答を見て正解を入力してください（1〜4）。問題文はここには載せていません。</p>'
    +'<div class="word-tools"><button class="chip active" id="off-r" onclick="officialMode(\'reading\')">リーディング31問</button><button class="chip" id="off-l" onclick="officialMode(\'listening\')">リスニング30問</button><span class="timer" id="off-timer"></span><button class="chip" onclick="startElapsed(\'off-timer\')">タイマー開始</button></div>'
    +'<div id="off-sheet"></div>'
@@ -1419,6 +1404,80 @@ function clearSavedMissed(){
   try{ localStorage.removeItem(MISSED_KEY); }catch(e){}
   alert('保存した苦手を消しました。');
 }
+
+
+// --- 単語・熟語メニュー ---
+function renderVocabHome(box){
+  box.innerHTML=sectionHead('単語・熟語','やり方を選んでください。','vocab')
+   +'<div class="setlist">'
+   +'<button class="menu-card choice-card" onclick="startQuiz(\'typing\',10)"><span class="menu-icon">⌨️</span><span><strong>タイピング 10問</strong><small>意味を見て英語で答える</small></span><span class="time">約5分</span></button>'
+   +'<button class="menu-card choice-card" onclick="startQuiz(\'choice\',20)"><span class="menu-icon">✅</span><span><strong>4択 20問</strong><small>本番の大問1形式</small></span><span class="time">約10分</span></button>'
+   +'<button class="menu-card choice-card" onclick="retrySavedMissed()"><span class="menu-icon">🔁</span><span><strong>苦手だけ復習</strong><small>間違えて保存された語だけ</small></span></button>'
+   +'</div>'
+   +'<div class="qcard" style="margin-top:16px"><h3 style="margin:0 0 12px">絞って練習</h3><div class="mini-grid">'
+   +'<button class="mini" onclick="startQuiz(\'typing\',20)"><strong>タイピング 20問</strong><span>しっかり定着</span></button>'
+   +'<button class="mini" onclick="startFiltered(\'choice\',\'phrase\')"><strong>熟語だけ</strong><span>44表現・4択</span></button>'
+   +'<button class="mini" onclick="startFiltered(\'typing\',\'word\')"><strong>単語だけ</strong><span>140語・タイピング</span></button>'
+   +'<button class="mini" onclick="startFiltered(\'choice\',\'env\')"><strong>社会・環境・科学</strong><span>4択</span></button>'
+   +'<button class="mini" onclick="startFiltered(\'choice\',\'school\')"><strong>日常・学術</strong><span>4択</span></button>'
+   +'<button class="mini" onclick="startQuiz(\'choice\',184)"><strong>4択 全184問</strong><span>総仕上げ</span></button>'
+   +'</div></div>'
+   +'<div class="section"><h3>単語リスト</h3><div class="word-tools">'
+   +'<input class="search" id="search" placeholder="英語・日本語で検索" oninput="renderList()">'
+   +'<button class="chip active" data-f="all" onclick="setFilter(this)">すべて</button>'
+   +'<button class="chip" data-f="word" onclick="setFilter(this)">単語</button>'
+   +'<button class="chip" data-f="phrase" onclick="setFilter(this)">熟語</button>'
+   +'<button class="chip" data-f="env" onclick="setFilter(this)">社会・環境・科学</button>'
+   +'<button class="chip" data-f="daily" onclick="setFilter(this)">日常・学術</button>'
+   +'</div><div class="wordlist" id="wordlist"></div></div>';
+  listFilter='all';
+  renderList();
+}
+
+// --- 学習ログ・苦手復習 ---
+function renderLogHome(box){
+  box.innerHTML=sectionHead('学習ログ・苦手復習','記録はこの端末の中だけに保存されます。','log')
+   +'<div class="note" id="study-log" style="margin-top:16px;font-size:14px">学習ログ：まだ記録がありません。ドリルを解くとここにたまります。</div>'
+   +'<div class="setlist">'
+   +'<button class="menu-card choice-card" onclick="retrySavedMissed()"><span class="menu-icon">🔁</span><span><strong>苦手だけ復習</strong><small>語彙ドリルで間違えた語</small></span></button>'
+   +'<button class="menu-card choice-card" onclick="if(confirm(\'保存した苦手を消しますか？\'))clearSavedMissed()"><span class="menu-icon">🧹</span><span><strong>苦手の保存を消す</strong><small>学習ログは消えません</small></span></button>'
+   +'</div>';
+  renderLog();
+}
+
+// --- 説明モーダル ---
+const HELP={
+ plan:{title:'学習の進め方',html:`<p><b>迷ったら、まず「今日の10問」</b>です。約5分で終わります。</p><h3>おすすめの回し方</h3><ul><li><b>平日</b>：今日の10問＋リスニング2問（約10〜15分）</li><li><b>週2回</b>：長文1セット、またはライティング1題</li><li><b>週末</b>：Speakingカード3枚、余裕があれば本番チャレンジや公式過去問</li></ul><p>全部を毎日やる必要はありません。弱い分野を少し多めに回してください。</p><h3>本番の形</h3><p>英検2級は高校卒業レベル（CEFR B1）。リーディング31問、ライティング2題（要約45〜55語＋意見英作文80〜100語）、リスニング30問、スピーキング面接です。</p><p>収録内容：語彙184語・表現、長文4セット、リスニング8問、ライティング12題、Speaking12カード。問題は過去問の形式と頻出傾向を踏まえたオリジナルです。</p>`},
+ vocab:{title:'単語・熟語の使い方',html:`<ol><li><b>タイピング</b>で「書けるか」を確認する</li><li><b>4択</b>で「文の中で使えるか」を確認する</li><li>間違えた語は自動で保存されるので、<b>苦手だけ復習</b>で繰り返す</li></ol><p>単語リストは検索と絞り込みができます。例文ごと声に出して読むと定着しやすくなります。</p><p>量をこなしたい日は、外部の<a href="https://startoo.co/english/156955/" target="_blank" rel="noopener">すたぺんドリル</a>も使えます。</p>`},
+ reading:{title:'長文のコツ',html:`<p>大問2（空所補充）は<b>接続表現の向き</b>、大問3（内容一致）は<b>言い換え</b>を見ます。</p><ul><li>However / On the other hand は逆向き、Therefore / As a result は結果、For example は具体例</li><li>only / always / never のような強い言い切りは、本文に根拠がなければ疑う</li><li>目安は大問2が15分、大問3が25分</li></ul>`},
+ listening:{title:'リスニングのコツ',html:`<p>本番は放送1回・解答10秒です。まず選択肢を読んで、質問を予想してください。</p><ul><li>会話は、最後に決まったことを聞く</li><li>文は「問題 → 行動 → 結果」の流れを聞く</li><li>正解は、聞いた表現の言い換えで出ることが多い</li></ul><p>答え合わせのあと、スクリプトを見ながらもう一度聞くと、聞き取れなかった音が分かります。</p>`},
+ writing:{title:'ライティングの型と採点',html:`<h3>要約（45〜55語）</h3><p>テーマ文 → メリット（First / Also）→ However, デメリット → 結論。自分の意見は書かず、本文の丸写しではなく言い換えます。</p><h3>意見英作文（80〜100語）</h3><p>I agree/disagree that ... . → First, 理由1. For example, ... . → Second, 理由2. → For these reasons, I believe ... .</p><h3>使える表現</h3><p>As a result, / In addition, / On the other hand, / For instance, / It is important to ... / play an important role in ... / lead to ... / deal with ... / in order to ... / be responsible for ...</p><h3>採点の観点</h3><ul><li><b>内容</b>：要点、または意見と理由2つが入っているか</li><li><b>構成</b>：First / Second / However / Therefore で流れが分かるか</li><li><b>語い</b>：同じ語を繰り返さず言い換えられているか</li><li><b>文法</b>：主語と動詞、時制、単数・複数が合っているか</li></ul><p>書いたら「ルール採点」で即時チェック、「AI採点」で4観点の採点と直した文例が返ります。「添削用にコピー」も使えます。</p><p>量をこなしたい日は、外部の<a href="https://apps.studystudio.jp/writing-review/summary-review/questions/grade-2" target="_blank" rel="noopener">要約予想問題23選</a>もどうぞ。</p>`},
+ speaking:{title:'Speakingのコツ',html:`<p>面接は音読＋質問4問です。Q&amp;Aが配点の大半を占めます。</p><ul><li>まず結論を言う</li><li>理由は2つ用意する</li><li>考える時間は20秒が目安</li></ul><p>模範解答を見る前に、必ず声に出して答えてください。</p>`},
+ official:{title:'公式過去問の解き方',html:`<p>英検公式サイトでは直近3回分の過去問PDF・リスニング音源・解答が公開されています。問題文は公式サイトで開いて解き、ここではタイマーと自己採点シートを使ってください。</p><h3>時間配分の目安</h3><ul><li>リーディング＋ライティング85分</li><li>大問1：15分、大問2：15分、大問3：25分</li><li>要約：15分、意見英作文：25分</li><li>分からない問題に止まらない</li></ul><p>採点後は、間違えた問題を「語彙／接続表現／言い換え／聞き取り」のどれで落としたか分けると、次にやることが決まります。</p>`},
+ log:{title:'学習ログについて',html:`<p>学習ログと苦手の保存は、この端末のブラウザ内だけに残ります。別の端末とは共有されません。</p><p>語彙ドリルで間違えた語は自動で保存され、「苦手だけ復習」で繰り返せます。</p>`}
+};
+function openHelp(key){
+  const h=HELP[key]; if(!h) return;
+  document.getElementById('help-title').textContent=h.title;
+  document.getElementById('help-body').innerHTML=h.html;
+  document.getElementById('help-modal').classList.remove('hidden');
+  document.body.classList.add('modal-open');
+}
+function closeHelp(){
+  document.getElementById('help-modal').classList.add('hidden');
+  document.body.classList.remove('modal-open');
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeHelp(); });
+
+// --- ハッシュで分野画面へ戻れるようにする ---
+const SECTION_HASHES=['vocab','reading','listening','writing','speaking','official','log'];
+function routeFromHash(){
+  const name=location.hash.replace('#','');
+  if(SECTION_HASHES.includes(name)) showSection(name);
+  else { stopSectionTimer(); show('view-home'); }
+}
+window.addEventListener('popstate',routeFromHash);
+if(location.hash) routeFromHash();
 
 </script>
 <script data-goatcounter="https://fukuoka-juken.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
