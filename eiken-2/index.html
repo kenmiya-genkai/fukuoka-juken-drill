@@ -141,7 +141,7 @@ summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--teal)}
         <span class="pill">語彙 <b>184語・表現</b></span>
         <span class="pill">長文 <b>4セット</b></span>
         <span class="pill">リスニング <b>8問</b></span>
-        <span class="pill">ライティング <b>要約4＋英作文6</b></span>
+        <span class="pill">ライティング <b>要約6＋英作文6</b></span>
         <span class="pill">Speaking <b>12カード</b></span>
       </div>
       <div class="note">💡 2月受験までの使い方の目安：平日は語彙10問＋リスニング2問（約20分）、週2回は長文1セットかライティング1題、週末にSpeakingカード3枚。全部を毎日やる必要はありません。弱い技能を少し多めに回すのが近道です。本物の過去問は<a href="https://www.eiken.or.jp/eiken/exam/grade_2/" target="_blank" rel="noopener">英検公式サイト「2級の過去問・試験内容」</a>で直近3回分が公開されています。</div>
@@ -153,6 +153,7 @@ summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--teal)}
         <button class="navbtn" onclick="showSection('speaking')"><strong>🗣️ Speaking Q&amp;A（面接No.1〜4形式）</strong><span>考える時間タイマー＋型ヒント＋模範解答。12カード</span></button>
         <button class="navbtn" onclick="showSection('official')"><strong>🏁 公式過去問で実戦</strong><span>公式サイトの過去問PDF・音源へのリンク＋タイマー＋自己採点シート</span></button>
         <button class="navbtn" onclick="retrySavedMissed()"><strong>🔁 保存した苦手だけ復習</strong><span>語彙ドリルで間違えた語がこの端末にたまります</span></button>
+        <button class="navbtn" onclick="startMock()"><strong>⏱️ 本番形式チャレンジ（筆記）</strong><span>語彙17問→長文→要約→英作文を本番の順で。85分の時間配分練習</span></button>
         <button class="navbtn" onclick="startDaily10()"><strong>📅 今日の10問</strong><span>日付で決まる語彙4択10問。毎日少しずつ</span></button>
         <a class="navbtn" style="text-decoration:none;display:block" href="https://startoo.co/english/156955/" target="_blank" rel="noopener"><strong>🔗 すたぺんドリル（外部）</strong><span>過去問形式のオリジナル問題350問・本番形式6セット（筆記のみ）。量をこなしたい日に</span></a>
       </div>
@@ -240,6 +241,7 @@ summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--teal)}
       <div class="actions" style="justify-content:center;flex-wrap:wrap">
         <button class="btn" style="width:auto" id="btn-retry-missed" onclick="retryMissed()">苦手だけもう一度</button>
         <button class="btn secondary" style="width:auto" onclick="goHome()">ホームに戻る</button>
+        <button class="btn amber" style="width:auto;display:none" id="btn-mock-next" onclick="mockNext()">本番形式：次へ（長文）→</button>
       </div>
     </div>
   </div>
@@ -626,6 +628,7 @@ function showResult(){
   else if(rate>=50) msg='半分以上は定着しています。苦手だけを繰り返すのが一番の近道です。';
   else msg='ここからが伸びどころ。単語リストで例文ごと眺めてから、もう一度挑戦してみてください。';
   document.getElementById('r-msg').textContent=msg+'（正解率 '+rate+'%）';
+  const mb=document.getElementById('btn-mock-next'); if(mb) mb.style.display=(typeof mockStage!=='undefined'&&mockStage===1)?'inline-flex':'none';
   const missedBox=document.getElementById('r-missed');
   if(quiz.missed.length){
     missedBox.innerHTML='<h4 style="margin:0 0 8px">今回まちがえた語（'+quiz.missed.length+'）</h4>'+quiz.missed.map(v=>`<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--surface2)"><b style="font-family:Newsreader,serif;font-size:17px">${v.display||v.w}</b> — ${v.ja}<br><span style="font-size:12.5px;color:var(--muted)">${v.ex.replace('___', v.stem||v.w)} — ${v.exJa}</span></div>`).join('');
@@ -841,7 +844,22 @@ However, working abroad is not always easy. Language barriers can make daily lif
  model:"Working abroad attracts many young Japanese people because it improves language skills, offers experience of another culture, and can help their careers.\n\nHowever, language barriers, loneliness away from family and friends, and high living costs can make it difficult, so careful preparation is necessary before they move abroad.",
  modelWords:48,
  points:"理由の列挙は because / by -ing でつなぐと語数を節約できる。最後の一文（準備が必要）まで入れると締まる。"
+} ,
+{
+ id:"ws5", title:"要約⑤ Online Reviews", theme:"消費・インターネット（頻出）",
+ passage:`Many people read online reviews before they buy something or choose a restaurant. Reviews are useful because they show the real experiences of other customers. For example, a review may warn that a bag is smaller than it looks in photos. Shops can also learn what customers are unhappy about and improve their service.\n\nHowever, reviews are not always reliable. Some are written by people who never bought the product, and others are too emotional. If readers believe every review, they may make the wrong decision. It is important to read several reviews and judge them carefully.`,
+ model:"Online reviews help people learn from other customers' real experiences and allow shops to improve their service. However, some reviews are unreliable or too emotional, so readers should check several reviews and judge them carefully before deciding what to buy or where to eat with their family.",
+ modelWords:47,
+ points:"メリット（実体験・店の改善）とデメリット（信頼できない）を両方入れる。最後の助言まで拾う。"
+},
+{
+ id:"ws6", title:"要約⑥ Remote Work", theme:"働き方（頻出）",
+ passage:`Remote work has become common in many companies. Employees can work from home using computers and online meetings. One advantage is that they do not need to spend time commuting, so they can use that time for family or rest. Companies can also hire talented people who live far away.\n\nOn the other hand, remote work has some problems. It is harder to communicate quickly with coworkers, and new employees may find it difficult to learn their jobs. Some people also feel lonely when they work alone every day. For these reasons, many companies now combine remote work with office work.`,
+ model:"Remote work lets employees save commuting time and allows companies to hire talented people from far away. However, quick communication is harder, new employees may struggle to learn their jobs, and some workers feel lonely, so many companies now combine it with office work during the week.",
+ modelWords:47,
+ points:"3段落型（導入→利点→問題点）。最後の「組み合わせる」結論まで入れると締まる。"
 }
+
 ];
 
 const WRITING_OPINION = [
@@ -1061,7 +1079,8 @@ function renderWritingHome(box){
    +'<div class="template"><b>要約の型</b>：テーマ文 → メリット（First / Also）→ However, デメリット → 結論。自分の意見は書かない。本文の丸写しではなく言い換える。</div>'
    +'<div class="template"><b>意見英作文の型</b>：I agree/disagree that ... . → First, 理由1. For example, ... . → Second, 理由2. → For these reasons, I believe ... .（4段落・80〜100語）</div>'
    +'<div class="template"><b>使える表現</b>：As a result, / In addition, / On the other hand, / For instance, / It is important to ... / play an important role in ... / lead to ... / deal with ... / in order to ... / be responsible for ...</div></div>'
-   +'<div class="setlist"><button class="navbtn" onclick="openWritingList(\'summary\')"><strong>要約 練習（4題）</strong><span>45〜55語・メリット/デメリット型</span></button>'
+   +'<div class="qcard" style="margin-top:14px"><h3 style="margin-top:0">自己チェック（採点の観点）</h3><ul class="guide" style="margin:8px 0 0 18px;padding:0;font-size:14px"><li><b>内容</b>：テーマ・メリット・デメリット（要約）／意見と理由2つ（英作文）が入っているか</li><li><b>構成</b>：First / Second / However / Therefore で流れが分かるか</li><li><b>語い</b>：同じ語の繰り返しを言い換えられているか</li><li><b>文法</b>：主語と動詞、時制、単数・複数が合っているか</li></ul><p class="hint">書いたら「添削用にコピー」してなぎに送ると、この4観点で添削します。量をこなしたい日は外部の<a href="https://apps.studystudio.jp/writing-review/summary-review/questions/grade-2" target="_blank" rel="noopener">要約予想問題23選（AI採点つき・外部）</a>もどうぞ。</p></div>'
+   +'<div class="setlist"><button class="navbtn" onclick="openWritingList(\'summary\')"><strong>要約 練習（6題）</strong><span>45〜55語・メリット/デメリット型</span></button>'
    +'<button class="navbtn" onclick="openWritingList(\'opinion\')"><strong>意見英作文 練習（6題）</strong><span>80〜100語・頻出トピック＋POINTS付き</span></button></div>';
 }
 function openWritingList(kind){
@@ -1195,6 +1214,20 @@ function retrySavedMissed(){
   const list=VOCAB.filter(v=>ids.includes(v.id));
   if(!list.length){ alert('保存された苦手はまだありません。語彙ドリルで間違えた語がここにたまります。'); return; }
   begin('choice', shuffle(list));
+}
+
+
+// --- 本番形式チャレンジ（筆記85分の流れ） ---
+let mockStage=0;
+function startMock(){
+  mockStage=1;
+  alert('本番形式チャレンジ開始。まず大問1形式の語彙4択17問です（目安15分）。終わったら長文→要約→英作文へ進みます。全体で85分が目安です。');
+  startQuiz('choice',17);
+}
+function mockNext(){
+  if(mockStage===1){ mockStage=2; showSection('reading'); }
+  else if(mockStage===2){ mockStage=3; openWriting('summary',Math.floor(Math.random()*WRITING_SUMMARY.length)); }
+  else if(mockStage===3){ mockStage=0; openWriting('opinion',Math.floor(Math.random()*WRITING_OPINION.length)); }
 }
 
 // --- 今日の10問・学習ログ ---
