@@ -1124,7 +1124,7 @@ function updateWordCount(min,max){
 // ===== ライティング採点（ルール採点＋AI採点受け口） =====
 // AI採点の中継サーバー（Cloudflare Worker）のURL。デプロイ後にここへ1か所だけ入れる。
 // 空の間は「準備中」表示になる。APIキーは絶対にここへ書かない（Worker側のシークレットに置く）。
-const AI_RELAY_URL = "";
+const AI_RELAY_URL = "https://eiken-drill-ai.kenmiya-r.workers.dev/";
 
 const CONNECTORS = [
   ["however","逆接"],["on the other hand","逆接"],["in contrast","逆接"],["although","逆接"],["though","逆接"],["but","逆接"],
