@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>Eiken Grade 2 Drill — 英検2級 語彙ドリル</title>
+<title>Eiken Grade 2 Drill — 英検2級 全部入りドリル</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
 <style>
@@ -100,6 +100,33 @@ h1 span{font-family:"Newsreader",serif;font-weight:700;letter-spacing:0}
 .score{font-size:52px;font-weight:900;line-height:1}
 .footer{margin-top:32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 .kbd{font-family:ui-monospace,monospace;font-size:12px;background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:6px}
+
+/* --- 全部入り強化 2026-12 --- */
+.navgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:720px){.navgrid{grid-template-columns:1fr}}
+.navbtn{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px;cursor:pointer;color:var(--ink)}
+.navbtn strong{display:block;font-size:16px}
+.navbtn span{font-size:12.5px;color:var(--muted)}
+.passage{font-family:"Newsreader",serif;font-size:17.5px;line-height:1.75;white-space:pre-wrap}
+.passage .blank{display:inline-block;min-width:56px;border-bottom:2px solid var(--teal);text-align:center;color:var(--teal);font-weight:700}
+.qblock{border-top:1px solid var(--line);padding:16px 0 4px;margin-top:16px}
+.qblock:first-of-type{border-top:0}
+.qtext{font-weight:700;font-size:15.5px}
+.explain{display:none;margin-top:10px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.explain.show{display:block}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--teal)}
+textarea.input{min-height:150px;font-size:16px;line-height:1.6;resize:vertical}
+.wordcount{font-size:13px;font-weight:700;color:var(--muted)}
+.wordcount.ok{color:var(--green)}
+.template{background:var(--teal2);border-radius:12px;padding:14px 16px;font-size:14px;margin:10px 0}
+.template b{color:var(--teal)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--teal)}
+.freq{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;background:var(--amber-bg);color:#92400e;vertical-align:2px}
+@media(prefers-color-scheme:dark){.freq{color:#fbbf24}}
+.setlist{display:grid;gap:10px;margin-top:14px}
+.scriptbox{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-wrap;margin-top:12px}
+.guide li{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -107,15 +134,25 @@ h1 span{font-family:"Newsreader",serif;font-weight:700;letter-spacing:0}
   <!-- HOME -->
   <div id="view-home">
     <div class="top">
-      <div class="eyebrow">Eiken Grade 2 • Vocabulary First</div>
-      <h1>英検2級<br><span>Vocabulary Drill</span></h1>
-      <p class="lead">2級は高校卒業レベル。抽象的・社会的な語が多く、大問1だけでなく長文読解やライティングでも語彙力が問われます。本番形式の4択と、意味から英単語を打つタイピングで、頻出語を「見て分かる」から「書ける・使える」まで持っていくドリルです。</p>
+      <div class="eyebrow">Eiken Grade 2 • All Skills</div>
+      <h1>英検2級<br><span>All-Skills Drill</span></h1>
+      <p class="lead">2級は高校卒業レベル（CEFR B1）。本番はリーディング31問（短文17・長文空所6・内容一致8）、ライティング2題（要約45〜55語＋意見英作文80〜100語）、リスニング30問（会話15＋文15・放送1回）、スピーキング面接です。このドリルは過去問の形式と頻出テーマ・頻出語を踏まえたオリジナル問題で、全技能を練習できます。</p>
       <div class="stats">
-        <span class="pill">収録 <b>64語・表現</b></span>
-        <span class="pill">単語 <b>48</b> ／ 熟語 <b>16</b></span>
-        <span class="pill">形式 <b>4択 ＋ タイピング</b></span>
+        <span class="pill">語彙 <b>184語・表現</b></span>
+        <span class="pill">長文 <b>4セット</b></span>
+        <span class="pill">リスニング <b>8問</b></span>
+        <span class="pill">ライティング <b>要約4＋英作文6</b></span>
+        <span class="pill">Speaking <b>12カード</b></span>
       </div>
-      <div class="note">💡 まずはタイピング10問から。2級の語はつづりが長めなので、スペルまで覚えるとライティングでもそのまま使えます。間違えた問題はこの回の中で「苦手だけ」でもう一度出せるようになります。</div>
+      <div class="note">💡 2月受験までの使い方の目安：平日は語彙10問＋リスニング2問（約20分）、週2回は長文1セットかライティング1題、週末にSpeakingカード3枚。全部を毎日やる必要はありません。弱い技能を少し多めに回すのが近道です。本物の過去問は<a href="https://www.eiken.or.jp/eiken/exam/grade_2/" target="_blank" rel="noopener">英検公式サイト「2級の過去問・試験内容」</a>で直近3回分が公開されています。</div>
+      <div class="navgrid">
+        <button class="navbtn" onclick="showSection('reading')"><strong>📖 長文読解（大問2・3形式）</strong><span>空所補充は接続表現、内容一致は言い換えがカギ。タイマー付き4セット</span></button>
+        <button class="navbtn" onclick="showSection('listening')"><strong>🎧 リスニング（第1部・第2部形式）</strong><span>会話4問＋文4問。最後の発言と言い換えに注意。音声読み上げ付き</span></button>
+        <button class="navbtn" onclick="showSection('writing')"><strong>✍️ ライティング（要約＋意見英作文）</strong><span>型テンプレートと頻出トピック。書いた文はコピーして添削に出せる</span></button>
+        <button class="navbtn" onclick="showSection('speaking')"><strong>🗣️ Speaking Q&amp;A（面接No.1〜4形式）</strong><span>考える時間タイマー＋型ヒント＋模範解答。12カード</span></button>
+        <button class="navbtn" onclick="showSection('official')"><strong>🏁 公式過去問で実戦</strong><span>公式サイトの過去問PDF・音源へのリンク＋タイマー＋自己採点シート</span></button>
+        <button class="navbtn" onclick="retrySavedMissed()"><strong>🔁 保存した苦手だけ復習</strong><span>語彙ドリルで間違えた語がこの端末にたまります</span></button>
+      </div>
     </div>
 
     <div class="grid">
@@ -127,7 +164,7 @@ h1 span{font-family:"Newsreader",serif;font-weight:700;letter-spacing:0}
           <button class="mini" onclick="startQuiz('typing',10)"><strong>10問</strong><span>サクッと確認</span></button>
           <button class="mini" onclick="startQuiz('typing',20)"><strong>20問</strong><span>しっかり定着</span></button>
         </div>
-        <button class="btn light" onclick="startQuiz('typing',64)">全64問に挑戦する →</button>
+        <button class="btn light" onclick="startQuiz('typing',184)">全184問に挑戦する →</button>
       </div>
 
       <div style="display:grid;gap:14px">
@@ -135,14 +172,14 @@ h1 span{font-family:"Newsreader",serif;font-weight:700;letter-spacing:0}
           <h2>本番形式・4択 空所補充</h2>
           <p>大問1と同じ形式。英文の空所に入る語を選ぶ練習です。文脈で覚えるので、長文でも迷いにくくなります。</p>
           <button class="btn" onclick="startQuiz('choice',20)">4択 20問をはじめる</button>
-          <button class="btn secondary" onclick="startQuiz('choice',64)">4択 全64問</button>
+          <button class="btn secondary" onclick="startQuiz('choice',184)">4択 全184問</button>
         </div>
         <div class="card">
           <h2>分野別に絞る</h2>
           <p>苦手なまとまりだけ繰り返せます。</p>
           <div class="mini-grid">
-            <button class="mini" onclick="startFiltered('choice','phrase')"><strong>熟語だけ</strong><span>16表現・4択</span></button>
-            <button class="mini" onclick="startFiltered('typing','word')"><strong>単語だけ</strong><span>48語・タイピング</span></button>
+            <button class="mini" onclick="startFiltered('choice','phrase')"><strong>熟語だけ</strong><span>44表現・4択</span></button>
+            <button class="mini" onclick="startFiltered('typing','word')"><strong>単語だけ</strong><span>140語・タイピング</span></button>
             <button class="mini" onclick="startFiltered('choice','env')"><strong>社会・環境・科学</strong><span>4択で確認</span></button>
             <button class="mini" onclick="startFiltered('choice','school')"><strong>日常・学術</strong><span>4択で確認</span></button>
           </div>
@@ -172,8 +209,10 @@ h1 span{font-family:"Newsreader",serif;font-weight:700;letter-spacing:0}
         <li><b>間違えた問題だけ再挑戦</b> — 結果画面から「苦手だけ」ボタンで、その回のミスだけを繰り返せる</li>
       </ol>
     </div>
-    <div class="footer">収録語は英検2級の頻出範囲（高校卒業程度・CEFR B1相当）から、社会・環境・科学・学術・日常生活などのテーマで選んでいます。問題・例文はこのドリル用に作成したオリジナルです。英検®は公益財団法人 日本英語検定協会の登録商標です。</div>
+    <div class="footer">収録語は英検2級の頻出範囲（高校卒業程度・CEFR B1相当）から、社会・環境・科学・学術・日常生活などのテーマで選んでいます。問題・例文・長文・スクリプトは、過去問の形式と頻出傾向を踏まえてこのドリル用に作成したオリジナルです（過去問の転載ではありません）。英検®は公益財団法人 日本英語検定協会の登録商標です。</div>
   </div>
+
+  <div id="view-section" class="hidden"></div>
 
   <!-- QUIZ -->
   <div id="view-quiz" class="hidden">
@@ -246,7 +285,7 @@ const VOCAB = [
  {w:"knowledge",ja:"知識",pos:"noun",cat:"daily",type:"word",ex:"Reading books increases your ___.",exJa:"本を読むと知識が増える。"},
  {w:"manage",ja:"何とかやり遂げる・経営する",pos:"verb",cat:"daily",type:"word",ex:"She ___ to finish the work on time.",exJa:"彼女は何とか時間内に仕事を終えた。",stem:"managed"},
  {w:"particular",ja:"特定の",pos:"adj",cat:"daily",type:"word",ex:"Is there a ___ reason for your decision?",exJa:"あなたの決定には特定の理由がありますか？"},
- {w:"perform",ja:"演じる・実行する",pos:"verb",cat:"daily",type:"word",ex:"The band will ___ at the festival.",exJa:"そのバンドは祭りで演奏するだろう。"},
+ {w:"perform",ja:"演奏する・演じる・実行する",pos:"verb",cat:"daily",type:"word",ex:"The band will ___ at the festival.",exJa:"そのバンドは祭りで演奏するだろう。"},
  {w:"provide",ja:"提供する",pos:"verb",cat:"daily",type:"word",ex:"The library ___ free Wi-Fi for visitors.",exJa:"その図書館は来館者に無料Wi-Fiを提供している。",stem:"provides"},
  {w:"require",ja:"必要とする",pos:"verb",cat:"daily",type:"word",ex:"This job ___ a lot of patience.",exJa:"この仕事は多くの忍耐を必要とする。",stem:"requires"},
  {w:"independent",ja:"自立した・独立した",pos:"adj",cat:"daily",type:"word",ex:"She wants to be financially ___.",exJa:"彼女は経済的に自立したいと思っている。"},
@@ -273,6 +312,137 @@ const VOCAB = [
  {w:"carry out",ja:"実行する・成し遂げる",pos:"phrase",cat:"daily",type:"phrase",ex:"The team will ___ the plan next month.",exJa:"そのチームは来月その計画を実行するだろう。",stem:"carry out"},
  {w:"depend on",ja:"～に依存する・～次第である",pos:"phrase",cat:"daily",type:"phrase",ex:"Success ___ hard work.",exJa:"成功は努力次第だ。",stem:"depends on",display:"depend on"},
 ];
+// --- 頻出語彙の増量（過去問で繰り返し出る語・熟語を優先。例文はオリジナル） ---
+// [word, ja, pos, cat, type, example, exampleJa, stem, freq]  freq: S=最頻出 A=頻出
+const VOCAB_ADD = [
+["government","政府","noun","env","word","The ___ is planning to support small businesses.","政府は中小企業を支援する計画だ。","","S"],
+["policy","政策・方針","noun","env","word","The company changed its ___ on remote work.","その会社はリモートワークの方針を変えた。","","S"],
+["issue","問題・論点","noun","env","word","Food waste is a serious ___ in many countries.","食品ロスは多くの国で深刻な問題だ。","","S"],
+["reduce","減らす","verb","env","word","We should ___ the amount of plastic we use.","私たちは使うプラスチックの量を減らすべきだ。","","S"],
+["increase","増える・増やす","verb","env","word","The number of tourists has ___ in recent years.","近年、観光客の数が増えている。","increased","S"],
+["develop","開発する・発展する","verb","env","word","Scientists are trying to ___ a new medicine.","科学者たちは新しい薬を開発しようとしている。","","S"],
+["research","研究","noun","env","word","Recent ___ shows that sleep affects memory.","最近の研究で、睡眠が記憶に影響することが分かっている。","","S"],
+["technology","技術・テクノロジー","noun","env","word","New ___ has changed the way we work.","新しい技術が私たちの働き方を変えた。","","S"],
+["device","機器・装置","noun","env","word","This ___ measures the amount of water in the soil.","この機器は土の中の水分量を測る。","","A"],
+["available","利用できる・入手できる","adj","daily","word","Tickets are ___ at the station office.","チケットは駅の窓口で入手できる。","","S"],
+["benefit","利点・利益・恩恵","noun","daily","word","One ___ of exercise is better sleep.","運動の利点の一つは、よく眠れることだ。","","S"],
+["risk","危険・リスク","noun","env","word","Smoking increases the ___ of serious disease.","喫煙は重い病気のリスクを高める。","","S"],
+["prevent","防ぐ","verb","env","word","Regular checks can ___ serious accidents.","定期的な点検が重大な事故を防ぐことができる。","","S"],
+["protect","守る","verb","env","word","We must ___ animals that live in the forest.","私たちは森に住む動物を守らなければならない。","","A"],
+["improve","改善する・上達する","verb","daily","word","Reading aloud every day will ___ your English.","毎日音読すれば英語が上達する。","","S"],
+["support","支援する・支持する","verb","daily","word","Many people ___ the plan to build a new park.","多くの人が新しい公園を作る計画を支持している。","","S"],
+["encourage","促す・励ます","verb","daily","word","Teachers should ___ students to ask questions.","先生は生徒が質問するよう促すべきだ。","","S"],
+["achieve","達成する","verb","daily","word","She worked hard to ___ her goal.","彼女は目標を達成するために努力した。","","A"],
+["employee","従業員","noun","env","word","The company has about 300 ___s.","その会社には約300人の従業員がいる。","","S"],
+["income","収入","noun","env","word","His ___ increased after he changed jobs.","転職して彼の収入は増えた。","","S"],
+["cost","費用・コスト","noun","env","word","The ___ of living in the city is high.","その都市の生活費は高い。","","S"],
+["customer","顧客・客","noun","env","word","The store tries to satisfy every ___.","その店はすべての客を満足させようとしている。","","A"],
+["product","製品","noun","env","word","This ___ is made from recycled plastic.","この製品は再生プラスチックから作られている。","","S"],
+["industry","産業","noun","env","word","Tourism is an important ___ for the island.","観光はその島にとって重要な産業だ。","","A"],
+["community","地域社会・共同体","noun","env","word","Volunteers help elderly people in the ___.","ボランティアが地域のお年寄りを助けている。","","S"],
+["resident","住民","noun","env","word","Local ___s opposed the plan to build a factory.","地元の住民は工場建設の計画に反対した。","","S"],
+["facility","施設","noun","env","word","The town built a new sports ___.","その町は新しいスポーツ施設を建てた。","","A"],
+["equipment","設備・機器","noun","env","word","The hospital bought new medical ___.","その病院は新しい医療機器を買った。","","A"],
+["energy","エネルギー","noun","env","word","Solar power is a clean source of ___.","太陽光はクリーンなエネルギー源だ。","","S"],
+["recycle","リサイクルする","verb","env","word","We should ___ cans and bottles.","缶や瓶はリサイクルすべきだ。","","S"],
+["waste","廃棄物・無駄","noun","env","word","The city is trying to reduce food ___.","その市は食品廃棄物を減らそうとしている。","","S"],
+["damage","損害・被害","noun","env","word","The storm caused serious ___ to houses.","嵐は家々に深刻な被害を与えた。","","A"],
+["climate","気候","noun","env","word","The ___ of this region is warm and wet.","この地域の気候は暖かく湿っている。","","S"],
+["disaster","災害","noun","env","word","The town prepared for a natural ___.","その町は自然災害に備えた。","","A"],
+["disease","病気","noun","env","word","The new medicine may cure the ___.","その新薬はその病気を治すかもしれない。","","A"],
+["medical","医療の","adj","env","word","He needs ___ care after the accident.","彼は事故の後、医療ケアが必要だ。","","A"],
+["habit","習慣","noun","daily","word","Reading before bed is a good ___.","寝る前の読書は良い習慣だ。","","A"],
+["career","職業・経歴","noun","daily","word","She wants a ___ in medicine.","彼女は医療の仕事に就きたいと思っている。","","S"],
+["skill","技能・技術","noun","daily","word","Communication is an important ___ at work.","コミュニケーションは仕事で重要な技能だ。","","S"],
+["experience","経験","noun","daily","word","Traveling abroad was a valuable ___ for her.","海外旅行は彼女にとって貴重な経験だった。","","A"],
+["decision","決定","noun","daily","word","It was a difficult ___ to make.","それは下すのが難しい決定だった。","","S"],
+["effect","影響・効果","noun","daily","word","The new rule had a positive ___ on students.","新しい規則は生徒に良い影響を与えた。","","S"],
+["cause","原因","noun","daily","word","The ___ of the fire is still unknown.","火事の原因はまだ分かっていない。","","S"],
+["method","方法","noun","daily","word","This is an effective ___ for learning words.","これは単語を覚える効果的な方法だ。","","A"],
+["system","制度・仕組み","noun","env","word","The city introduced a new bus ___.","その市は新しいバスの仕組みを導入した。","","S"],
+["safety","安全","noun","env","word","___ is the most important thing in this factory.","この工場では安全が最も重要だ。","Safety","A"],
+["information","情報","noun","daily","word","You can find more ___ on our website.","詳しい情報は私たちのウェブサイトで見られます。","","A"],
+["culture","文化","noun","daily","word","Learning a language also means learning its ___.","言語を学ぶことは、その文化を学ぶことでもある。","","S"],
+["tradition","伝統","noun","daily","word","The festival is an old ___ in this town.","その祭りはこの町の古い伝統だ。","","A"],
+["international","国際的な","adj","env","word","The school accepts ___ students.","その学校は留学生を受け入れている。","","A"],
+["tourist","観光客","noun","env","word","Many ___s visit the island in summer.","夏には多くの観光客がその島を訪れる。","","A"],
+["traffic","交通","noun","env","word","There is heavy ___ on this road in the morning.","この道は朝、交通量が多い。","","A"],
+["establish","設立する・確立する","verb","env","word","The school was ___ in 1950.","その学校は1950年に設立された。","established","S"],
+["maintain","維持する・保つ","verb","daily","word","It is important to ___ a healthy lifestyle.","健康的な生活習慣を維持することが大切だ。","","S"],
+["recognize","認識する・認める","verb","daily","word","He ___ the importance of teamwork.","彼はチームワークの重要性を認識している。","recognizes","S"],
+["contribute","貢献する","verb","env","word","Planting trees can ___ to a cleaner environment.","木を植えることは、よりきれいな環境に貢献できる。","","S"],
+["determine","決定する・判断する","verb","daily","word","Your effort will ___ your result.","あなたの努力が結果を決める。","","A"],
+["ensure","確実にする","verb","daily","word","Please ___ that the door is locked.","ドアに鍵がかかっていることを確認してください。","","A"],
+["expand","拡大する・広げる","verb","env","word","The company plans to ___ its business overseas.","その会社は海外へ事業を拡大する計画だ。","","A"],
+["identify","特定する・見分ける","verb","daily","word","Scientists ___ the cause of the problem.","科学者たちは問題の原因を特定した。","identified","A"],
+["involve","伴う・関わる","verb","daily","word","The job ___ working with children.","その仕事は子どもたちと関わることを伴う。","involves","S"],
+["limit","制限する","verb","env","word","The town decided to ___ the number of visitors.","その町は訪問者数を制限することにした。","","S"],
+["occur","起こる・発生する","verb","daily","word","Accidents often ___ on rainy days.","雨の日には事故がよく起こる。","","S"],
+["overcome","克服する","verb","daily","word","She ___ her fear of speaking in public.","彼女は人前で話すことへの恐怖を克服した。","overcame","A"],
+["promote","促進する・宣伝する","verb","env","word","The city is trying to ___ tourism.","その市は観光を促進しようとしている。","","S"],
+["represent","代表する・表す","verb","daily","word","He was chosen to ___ his school.","彼は学校の代表に選ばれた。","","A"],
+["respond","応答する・対応する","verb","daily","word","Please ___ to this email by Friday.","金曜日までにこのメールに返信してください。","","A"],
+["seek","探し求める","verb","daily","word","Many young people ___ jobs in big cities.","多くの若者が大都市で仕事を探し求めている。","","A"],
+["solve","解決する","verb","daily","word","We need to ___ this problem together.","私たちは一緒にこの問題を解決する必要がある。","","S"],
+["spread","広がる・広める","verb","env","word","The news ___ quickly on social media.","そのニュースはSNSで急速に広がった。","spread","A"],
+["suffer","苦しむ・被害を受ける","verb","env","word","Many people ___ from lack of sleep.","多くの人が睡眠不足に苦しんでいる。","","A"],
+["tend","～しがちである","verb","daily","word","People ___ to buy more when prices are low.","人は値段が安いと多く買いがちだ。","","S"],
+["threaten","脅かす","verb","env","word","Plastic waste ___ sea life.","プラスチックごみは海の生き物を脅かしている。","threatens","A"],
+["various","さまざまな","adj","daily","word","There are ___ reasons for his decision.","彼の決定にはさまざまな理由がある。","","S"],
+["recent","最近の","adj","daily","word","A ___ study shows a clear result.","最近の研究が明確な結果を示している。","","S"],
+["current","現在の","adj","daily","word","The ___ situation is getting better.","現在の状況は良くなってきている。","","S"],
+["common","一般的な・共通の","adj","daily","word","This is a ___ problem among students.","これは生徒の間で一般的な問題だ。","","A"],
+["major","主要な・大きな","adj","daily","word","Cost is a ___ reason for the change.","費用が変更の大きな理由だ。","","S"],
+["serious","深刻な・真剣な","adj","daily","word","Air pollution is a ___ problem in the city.","大気汚染はその都市で深刻な問題だ。","","S"],
+["likely","ありそうな・～しそうだ","adj","daily","word","It is ___ to rain this afternoon.","今日の午後は雨が降りそうだ。","","S"],
+["actually","実際には","adv","daily","word","He looks young, but ___ he is forty.","彼は若く見えるが、実際は40歳だ。","","S"],
+["consequently","その結果","adv","daily","word","He studied hard. ___, he passed the exam.","彼は一生懸命勉強した。その結果、試験に合格した。","Consequently","S"],
+["currently","現在は","adv","daily","word","She is ___ working at a hospital.","彼女は現在、病院で働いている。","","A"],
+["especially","特に","adv","daily","word","I like fruits, ___ apples.","私は果物、特にりんごが好きだ。","","A"],
+["frequently","頻繁に","adv","daily","word","He ___ visits his grandparents.","彼は頻繁に祖父母を訪ねる。","","A"],
+["hardly","ほとんど～ない","adv","daily","word","I could ___ hear his voice.","彼の声はほとんど聞こえなかった。","","S"],
+["instead","代わりに","adv","daily","word","We had no car, so we walked ___.","車がなかったので、代わりに歩いた。","","S"],
+["nearly","ほとんど・もう少しで","adv","daily","word","It is ___ ten o'clock.","もうすぐ10時だ。","","S"],
+["probably","おそらく","adv","daily","word","She will ___ come to the party.","彼女はおそらくパーティーに来るだろう。","","A"],
+["rather","どちらかといえば・かなり","adv","daily","word","The test was ___ difficult.","そのテストはかなり難しかった。","","S"],
+["recently","最近","adv","daily","word","Have you seen any good movies ___?","最近、良い映画を見ましたか？","","A"],
+["regularly","定期的に","adv","daily","word","You should exercise ___.","定期的に運動すべきだ。","","A"],
+["deal with","～に対処する・扱う","phrase","daily","phrase","We must ___ this problem as soon as possible.","私たちはできるだけ早くこの問題に対処しなければならない。","","S"],
+["lead to","～につながる・もたらす","phrase","daily","phrase","Lack of exercise can ___ health problems.","運動不足は健康問題につながることがある。","","S"],
+["result in","結果として～になる","phrase","daily","phrase","Careless driving can ___ serious accidents.","不注意な運転は重大な事故を招くことがある。","","S"],
+["come up with","思いつく・考え出す","phrase","daily","phrase","She ___ a good idea for the festival.","彼女は祭りのための良いアイデアを思いついた。","came up with","S"],
+["take part in","～に参加する","phrase","daily","phrase","Many students ___ the speech contest.","多くの生徒がスピーチコンテストに参加した。","took part in","S"],
+["look forward to","～を楽しみに待つ","phrase","daily","phrase","I am ___ seeing you again.","またお会いできるのを楽しみにしています。","looking forward to","S"],
+["get rid of","～を取り除く・処分する","phrase","env","phrase","We should ___ plastic waste in the sea.","海のプラスチックごみを取り除くべきだ。","","S"],
+["focus on","～に集中する・焦点を当てる","phrase","daily","phrase","The class will ___ speaking practice today.","今日の授業はスピーキング練習に集中します。","","S"],
+["refer to","言及する・参照する","phrase","daily","phrase","The report ___ a recent survey.","その報告書は最近の調査に言及している。","refers to","A"],
+["turn out","～という結果になる・判明する","phrase","daily","phrase","The rumor ___ to be false.","そのうわさは誤りだと判明した。","turned out","S"],
+["bring about","引き起こす・もたらす","phrase","env","phrase","The new policy ___ a big change.","新しい政策が大きな変化をもたらした。","brought about","A"],
+["come across","偶然見つける・出会う","phrase","daily","phrase","I ___ an interesting article yesterday.","昨日、面白い記事を偶然見つけた。","came across","A"],
+["keep up with","～についていく","phrase","daily","phrase","It is hard to ___ new technology.","新しい技術についていくのは難しい。","","A"],
+["run out of","～を使い果たす・切れる","phrase","env","phrase","The town may ___ water in summer.","その町は夏に水が不足するかもしれない。","","S"],
+["put off","延期する","phrase","daily","phrase","They decided to ___ the meeting until Friday.","彼らは会議を金曜日まで延期することにした。","","A"],
+["look into","～を調査する","phrase","daily","phrase","The police are ___ the cause of the accident.","警察は事故の原因を調査している。","looking into","A"],
+["set up","設立する・設置する","phrase","env","phrase","The city ___ a new library last year.","その市は昨年、新しい図書館を設立した。","set up","A"],
+["pick up","拾う・迎えに行く・上達する","phrase","daily","phrase","Could you ___ me at the station?","駅まで迎えに来てくれますか？","","A"],
+["give up","あきらめる","phrase","daily","phrase","Never ___ your dream.","夢をあきらめてはいけない。","","A"],
+["make sure","確かめる・必ず～する","phrase","daily","phrase","Please ___ that you bring your textbook.","教科書を必ず持ってきてください。","","S"],
+["in fact","実際には・実は","phrase","daily","phrase","The island looks small, but ___, it is quite large.","その島は小さく見えるが、実はかなり大きい。","","S"],
+["at least","少なくとも","phrase","daily","phrase","You should sleep ___ seven hours a night.","一晩に少なくとも7時間は眠るべきだ。","","S"],
+["instead of","～の代わりに","phrase","daily","phrase","He walked ___ taking the bus.","彼はバスに乗る代わりに歩いた。","","S"],
+["because of","～のために（理由）","phrase","env","phrase","The game was canceled ___ the rain.","試合は雨のために中止された。","","S"],
+["thanks to","～のおかげで","phrase","daily","phrase","___ your help, we finished on time.","あなたの助けのおかげで、時間内に終わりました。","Thanks to","A"],
+["in advance","前もって・事前に","phrase","daily","phrase","Please book your ticket ___.","チケットは事前に予約してください。","","A"],
+["as well as","～だけでなく～も","phrase","daily","phrase","She speaks English ___ French.","彼女はフランス語だけでなく英語も話す。","","S"],
+["play a role in","～において役割を果たす","phrase","env","phrase","Trees ___ keeping the air clean.","木は空気をきれいに保つ役割を果たしている。","play an important role in","S"],
+];
+VOCAB_ADD.forEach(a=>{
+  VOCAB.push({w:a[0],ja:a[1],pos:a[2],cat:a[3],type:a[4],ex:a[5],exJa:a[6],stem:a[7]||undefined,freq:a[8]});
+});
+// 既存語にも頻出マーク（過去問で繰り返し出るもの）
+const FREQ_S = new Set(["consequence","emission","sustainable","shortage","significant","essential","eventually","approximately","particularly","therefore","influence","affect","opportunity","advantage","disadvantage","consider","demand","require","solution","according to","in order to","as a result","for instance","in addition to","due to","in spite of","on the other hand","in other words","be responsible for","take advantage of","carry out","depend on"]);
+VOCAB.forEach(v=>{ if(!v.freq) v.freq = FREQ_S.has(v.w) ? "S" : "A"; });
+
 VOCAB.forEach((v,i)=>v.id=i);
 
 let listFilter='all';
@@ -293,7 +463,7 @@ function renderList(){
   box.innerHTML=items.map(v=>`
     <div class="witem">
       <div class="en">${v.display||v.w}</div>
-      <div class="meta">${v.pos} • ${catLabel(v.cat)} • ${v.type==='phrase'?'熟語':'単語'}</div>
+      <div class="meta">${v.pos} • ${catLabel(v.cat)} • ${v.type==='phrase'?'熟語':'単語'} ${v.freq?'<span class="freq">頻出'+v.freq+'</span>':''}</div>
       <div class="ja">${v.ja}</div>
       <div class="ex">${v.ex.replace('___','<b>'+(v.stem||v.w)+'</b>')} — ${v.exJa}</div>
     </div>`).join('');
@@ -304,8 +474,8 @@ renderList();
 let quiz={mode:'typing',list:[],idx:0,score:0,missed:[],answered:false,choices:[]};
 
 function shuffle(a){ const x=[...a]; for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; }
-function show(id){ ['view-home','view-quiz','view-result'].forEach(v=>document.getElementById(v).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
-function goHome(){ show('view-home'); }
+function show(id){ ['view-home','view-quiz','view-result','view-section'].forEach(v=>document.getElementById(v).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
+function goHome(){ if(typeof stopSectionTimer==='function') stopSectionTimer(); show('view-home'); }
 
 function startQuiz(mode,n){
   const pool=shuffle(VOCAB).slice(0, Math.min(n, VOCAB.length));
@@ -356,7 +526,13 @@ function renderQ(){
     inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(!quiz.answered) checkTyping(); else nextQ(); }});
   } else {
     const correct=v.stem||v.w;
-    const others=shuffle(VOCAB.filter(x=>x.id!==v.id).map(x=>x.stem||x.w)).slice(0,3);
+    const SYN=[["therefore","consequently","as a result"],["due to","because of"],["particularly","especially"],["actually","in fact"],["influence","effect"],["advantage","benefit"],["establish","set up"],["ensure","make sure"],["solve","deal with"],["lead to","result in","bring about"],["reduce","limit"],["recent","current"],["approximately","nearly"],["in addition to","as well as"],["for instance","for example"],["in other words","in fact"],["opportunity","chance"],["require","demand"],["protect","prevent"]];
+    const banned=new Set(); SYN.forEach(g=>{ if(g.includes(v.w)) g.forEach(w=>banned.add(w)); });
+    let pool=VOCAB.filter(x=>x.id!==v.id && x.type===v.type && x.pos===v.pos && !banned.has(x.w));
+    const sameForm=pool.filter(x=>Boolean(x.stem)===Boolean(v.stem));
+    if(sameForm.length>=3) pool=sameForm;
+    if(pool.length<3) pool=VOCAB.filter(x=>x.id!==v.id && x.type===v.type && !banned.has(x.w));
+    const others=shuffle(pool.map(x=>x.stem||x.w)).slice(0,3);
     quiz.choices=shuffle([correct,...others]);
     quiz.correct=correct;
     const sentenceHtml=v.ex.replace('___','<span class="blank">( &nbsp; )</span>');
@@ -364,7 +540,7 @@ function renderQ(){
       ${tags}
       <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)">空所に入る最も適切なものを選んでください</div>
       <p class="sentence" style="margin:10px 0 4px">${sentenceHtml}</p>
-      <p class="hint">${v.exJa}</p>
+      <details><summary style="font-size:12.5px">和訳ヒントを見る（本番にはありません）</summary><p class="hint">${v.exJa}</p></details>
       <div class="choices">${quiz.choices.map((c,i)=>`<button class="choice" onclick="checkChoice(this,'${c.replace(/'/g,"\\'")}')">${String.fromCharCode(65+i)}. &nbsp;${c}</button>`).join('')}</div>
       <button class="choice dontknow" id="btn-dontknow-choice" onclick="answerDontKnow()">わからない</button>
       <div class="feedback" id="fb"></div>
@@ -435,6 +611,7 @@ function nextQ(){
   quiz.idx++; renderQ();
 }
 function showResult(){
+  if(typeof saveMissed==='function') saveMissed(quiz.missed);
   document.getElementById('q-bar').style.width='100%';
   show('view-result');
   const total=quiz.list.length;
@@ -460,6 +637,567 @@ function retryMissed(){
   const mode=quiz.mode;
   begin(mode, shuffle(quiz.missed));
 }
+</script>
+<script>
+// ===== 長文読解（大問2: 空所補充 / 大問3: 内容一致 形式・オリジナル） =====
+const READING_SETS = [
+{
+ id:"r1", kind:"大問2形式・長文空所補充", title:"Reducing Food Waste", theme:"環境・食品ロス（頻出テーマ）",
+ passage:`Every year, a large amount of food is thrown away around the world. In Japan, several million tons of food that could still be eaten are wasted each year. Much of this waste comes from homes, restaurants, and supermarkets. ( 21 ), many people are now trying to change this situation.
+
+One reason for food waste is that stores often remove products from shelves long before their expiration dates. Customers prefer fresh-looking items, so stores are afraid that older products will not sell. ( 22 ), perfectly good food is thrown away simply because it looks less attractive.
+
+Recently, some supermarkets have started selling such products at lower prices with special stickers. ( 23 ), a store in one city puts "mottainai" stickers on bread and vegetables that are close to their expiration dates, and customers can buy them for half price. As a result, the store has reduced its food waste, and shoppers are happy to save money. Small actions like this can make a big difference.`,
+ questions:[
+  {q:"( 21 ) に入る最も適切なものを選んでください。",choices:["However","For example","In other words","In addition"],answer:0,explain:"前文は「大量の食品が捨てられている」という問題、後文は「変えようとしている」という逆向きの話。逆接の However が入ります。"},
+  {q:"( 22 ) に入る最も適切なものを選んでください。",choices:["On the other hand","As a result","In addition","For instance"],answer:1,explain:"前の文が原因（店が売れ残りを恐れる）、後の文が結果（食べられる食品が捨てられる）。因果を示す As a result です。"},
+  {q:"( 23 ) に入る最も適切なものを選んでください。",choices:["Therefore","However","For example","In contrast"],answer:2,explain:"前の文の「値下げして売る店が出てきた」という主張の具体例が続くので For example です。"}
+ ],
+ translation:"要点：世界中で大量の食品が捨てられており、日本でも食べられる食品が毎年数百万トン廃棄されている。しかし、変えようとする動きも広がっている。店は売れ残りを恐れて期限前に商品を下げるため、食べられる食品が捨てられる結果になっている。最近は期限が近い商品に値下げシールを貼って売る店も出てきて、廃棄削減と節約の両方に役立っている。"
+},
+{
+ id:"r2", kind:"大問2形式・長文空所補充", title:"Internships for High School Students", theme:"教育・働き方（頻出テーマ）",
+ passage:`In recent years, more high schools in Japan have started offering internship programs. During an internship, students visit a company or a local shop and experience real work for a few days. This gives them a chance to think about their future careers before they graduate.
+
+Internships have several advantages. First, students can learn how a workplace actually operates. ( 24 ), they can discover what kind of work suits them. Some students find that the job they dreamed about is different from what they expected, while others become more interested in a field they had never considered.
+
+( 25 ), internships are not always easy to arrange. Companies are busy, and accepting students takes time and effort. Also, some students feel nervous about working with adults they do not know. ( 26 ), schools and companies need to work together carefully so that the experience becomes useful for everyone.`,
+ questions:[
+  {q:"( 24 ) に入る最も適切なものを選んでください。",choices:["However","In addition","In contrast","For example"],answer:1,explain:"First, の後に同じ方向の利点が追加されているので In addition（加えて）です。"},
+  {q:"( 25 ) に入る最も適切なものを選んでください。",choices:["Therefore","For instance","On the other hand","In other words"],answer:2,explain:"利点の話から「手配は簡単ではない」という反対側の話に移るので On the other hand です。"},
+  {q:"( 26 ) に入る最も適切なものを選んでください。",choices:["Therefore","However","For example","In addition"],answer:0,explain:"前の文の問題点を受けて「だから学校と企業が協力する必要がある」という結論が続くので Therefore です。"}
+ ],
+ translation:"要点：最近、高校でインターンシップが増えている。生徒は会社や店で数日働き、将来の進路を考える機会を得る。利点は、職場の実際を知れること、加えて自分に合う仕事を発見できること。一方で、企業は忙しく受け入れには手間がかかり、生徒が緊張することもある。したがって学校と企業の丁寧な協力が必要だ。"
+},
+{
+ id:"r3", kind:"大問3A形式・Eメール内容一致", title:"An E-mail about a Beach Cleanup", theme:"環境・ボランティア（Eメール形式）",
+ passage:`From: Yuki Tanaka
+To: Members of the Green Club
+Subject: Beach Cleanup on Saturday
+
+Hello everyone,
+
+Thank you for joining our beach cleanup last month. About thirty people took part, and we collected more than fifty bags of trash. The local newspaper even wrote an article about our activity.
+
+We will hold another cleanup this Saturday at Shirahama Beach. Please meet at the beach parking lot at 9 a.m. The activity will finish at around noon. We will provide gloves and trash bags, so you do not need to bring them. However, please bring your own water bottle and a hat, because it may be hot.
+
+This time, we will also count the kinds of plastic items we find. The data will be sent to a university research group that studies ocean pollution. If you have a smartphone, please install the counting app before Saturday. The link is on our club website.
+
+If it rains heavily, we will cancel the event and send an e-mail by 7 a.m. on Saturday. I hope to see many of you there.
+
+Best regards,
+Yuki`,
+ questions:[
+  {q:"What happened at the cleanup last month?",choices:["Only ten people joined the activity.","A local newspaper reported on the activity.","The activity was canceled because of rain.","Members collected about thirty bags of trash."],answer:1,explain:"本文に「The local newspaper even wrote an article」とあります。人数は約30人、ごみは50袋以上なので他の選択肢は数字のすり替えです。"},
+  {q:"What should members bring on Saturday?",choices:["Gloves and trash bags","A water bottle and a hat","A newspaper article","Food for lunch"],answer:1,explain:"手袋とごみ袋は用意される（provide）ので不要。持参するのは水筒と帽子です。「用意されるもの／持ってくるもの」の区別が引っかけです。"},
+  {q:"Why will members count plastic items this time?",choices:["To sell them to a company","To decide the next cleanup date","To send data to a university research group","To win a prize from the city"],answer:2,explain:"「The data will be sent to a university research group that studies ocean pollution」が根拠です。"}
+ ],
+ translation:"要点：先月の海岸清掃には約30人が参加し、50袋以上のごみを集め、地元紙にも載った。今週土曜9時に駐車場集合、正午まで。手袋とごみ袋は用意されるが、水筒と帽子は持参。今回はプラスチックの種類も数え、海洋汚染を研究する大学のグループへデータを送る。大雨なら土曜7時までに中止メールを送る。"
+},
+{
+ id:"r4", kind:"大問3B形式・説明文内容一致", title:"Trees in the City", theme:"環境・科学（説明文形式）",
+ passage:`As cities grow, the number of trees in urban areas often decreases. Buildings and roads replace forests and fields, and the ground becomes covered with concrete. This change has made many cities hotter in summer. Concrete and asphalt absorb heat from the sun during the day and release it slowly at night, so city temperatures stay high even after sunset. This is known as the "heat island" effect.
+
+Trees can help solve this problem in several ways. First, their leaves provide shade, which keeps the ground and buildings cooler. Second, trees release water vapor from their leaves, and this process also lowers the temperature of the air around them. In addition, trees absorb carbon dioxide and produce oxygen, so they clean the air while they cool the city.
+
+However, planting trees in a city is not always simple. There is often little space along narrow streets, and tree roots can damage sidewalks if the wrong kind of tree is chosen. For this reason, some cities have started planting trees on the roofs of buildings. Rooftop gardens not only cool the buildings below them but also provide a place for insects and birds to live.
+
+Experts say that cities do not need to choose between development and nature. With careful planning, urban areas can have both modern buildings and enough green space to keep people comfortable.`,
+ questions:[
+  {q:"Why do city temperatures stay high at night?",choices:["Because there are too many cars at night.","Because concrete and asphalt release heat slowly.","Because trees release water vapor at night.","Because buildings block the wind completely."],answer:1,explain:"「Concrete and asphalt absorb heat... and release it slowly at night」が根拠。選択肢は言い換え（release heat slowly）になっています。"},
+  {q:"According to the passage, how do trees cool the air?",choices:["By absorbing heat from buildings","By providing shade and releasing water vapor","By producing carbon dioxide","By covering roads with leaves"],answer:1,explain:"第2段落の First（日陰）と Second（水蒸気）の2つ。CO2は吸収する側なので produce は逆です。"},
+  {q:"What is one problem with planting trees along streets?",choices:["Trees grow too slowly in cities.","Tree roots may damage sidewalks.","People do not like green streets.","Trees need too much sunlight."],answer:1,explain:"「tree roots can damage sidewalks if the wrong kind of tree is chosen」が根拠です。"},
+  {q:"Which of the following statements is true?",choices:["Cities must stop development to protect nature.","Rooftop gardens are useful only for cooling buildings.","Careful planning can let cities have both buildings and green space.","The heat island effect happens only in winter."],answer:2,explain:"最終段落の主旨そのもの。Aは本文と反対、Bは only が過剰（鳥や虫の住処にもなる）、Dは本文にありません。「only / always / never」などの過剰表現は消去の合図です。"}
+ ],
+ translation:"要点：都市化で木が減り、コンクリートやアスファルトが熱をためて夜も放出するため、都市は夜も暑い（ヒートアイランド）。木は日陰と水蒸気で空気を冷やし、CO2も吸収する。しかし狭い道では場所がなく、根が歩道を傷めることもあるため、屋上緑化が進んでいる。計画次第で開発と自然は両立できる。"
+}
+];
+
+// ===== リスニング（第1部: 会話 / 第2部: 文 形式・オリジナル） =====
+const LISTENING_SETS = [
+{
+ id:"l1", part:"第1部・会話", scene:"友人同士・予定の変更",
+ lines:[["W","Hi, Kenji. Are we still going to see the movie on Saturday?"],
+        ["M","Actually, I checked the weather forecast, and it's going to rain heavily. The theater is far from the station, so we'll get wet walking there."],
+        ["W","That's too bad. Why don't we visit the new science museum instead? It's right next to the station."],
+        ["M","Good idea. Let's meet at the station at ten. I'll buy the tickets online tonight."]],
+ q:"What will the two people do on Saturday?",
+ choices:["See a movie at a theater far from the station.","Visit a science museum near the station.","Stay home because of the rain.","Buy tickets at the station at ten."],
+ answer:1,
+ explain:"最初は映画の予定でしたが、最後に博物館へ変更が決まります。会話は「最後の決定」が答えになることが多いので、最初の案に飛びつかないのがコツです。",
+ scriptJa:"W：土曜、映画に行く予定のままでいい？ M：実は大雨の予報で、映画館は駅から遠いから歩くと濡れてしまう。 W：残念。代わりに駅のすぐそばの新しい科学博物館に行かない？ M：いいね。10時に駅で会おう。チケットは今夜オンラインで買うよ。"
+},
+{
+ id:"l2", part:"第1部・会話", scene:"店への電話・注文",
+ lines:[["W","Hello, this is Sakura Bakery. How can I help you?"],
+        ["M","Hello. I'd like to order a birthday cake for my daughter. Can I pick it up on Sunday morning?"],
+        ["W","I'm sorry, we're closed on Sundays. But we can have it ready on Saturday evening."],
+        ["M","That works. I'll come by around six on Saturday, then."]],
+ q:"When will the man pick up the cake?",
+ choices:["On Sunday morning.","On Saturday morning.","On Saturday evening.","On Friday evening."],
+ answer:2,
+ explain:"希望は日曜朝でしたが店が休みのため、土曜夕方に変更。電話の会話では「希望→だめ→代案」の流れが頻出です。",
+ scriptJa:"W：さくらベーカリーです。 M：娘の誕生日ケーキを注文したい。日曜の朝に受け取れますか？ W：すみません、日曜は休みです。土曜の夕方なら用意できます。 M：それで大丈夫です。土曜の6時ごろ行きます。"
+},
+{
+ id:"l3", part:"第1部・会話", scene:"学校・部活の相談",
+ lines:[["M","Ms. Sato, I'm thinking about joining the English club, but I have soccer practice on Tuesdays."],
+        ["W","The English club meets on Thursdays, so that shouldn't be a problem."],
+        ["M","Really? Then I'd like to join. Do I need to bring anything to the first meeting?"],
+        ["W","Just bring a notebook. We usually practice speaking in pairs."]],
+ q:"Why can the boy join the English club?",
+ choices:["Because soccer practice was canceled.","Because the club meets on a different day from soccer practice.","Because he quit the soccer team.","Because the club meets every day."],
+ answer:1,
+ explain:"サッカーは火曜、英語部は木曜で重ならないから。理由を問う問題は because の前後を聞き取るのがポイントです。",
+ scriptJa:"M：佐藤先生、英語部に入りたいのですが、火曜はサッカーの練習があります。 W：英語部は木曜なので問題ないはずです。 M：本当ですか？では入りたいです。最初の集まりに何か持って行くものは？ W：ノートだけで大丈夫。いつもペアでスピーキング練習をします。"
+},
+{
+ id:"l4", part:"第1部・会話", scene:"家族・旅行の準備",
+ lines:[["W","Have you packed your bag for tomorrow's trip yet?"],
+        ["M","Almost. I just need to find my camera. I think I left it in the living room."],
+        ["W","I saw it on the kitchen table this morning. Oh, and don't forget your jacket. The mountains will be cold."],
+        ["M","Thanks. I'll get the camera and put my jacket in the bag."]],
+ q:"What will the man do next?",
+ choices:["Buy a new camera.","Get his camera and pack his jacket.","Check the weather in the mountains.","Pack his bag in the living room."],
+ answer:1,
+ explain:"最後の発言「I'll get the camera and put my jacket in the bag」がそのまま答え。第1部は最後の発言に関係する質問がよく出ます。",
+ scriptJa:"W：明日の旅行の荷造りは済んだ？ M：ほぼ。カメラを探さないと。リビングに置いたと思う。 W：今朝キッチンのテーブルで見たよ。あと上着を忘れないで。山は寒いから。 M：ありがとう。カメラを取って、上着をバッグに入れるよ。"
+},
+{
+ id:"l5", part:"第2部・文", scene:"アナウンス・図書館",
+ lines:[["N","Attention, please. The city library will close early today at five o'clock because of building maintenance. Books that are due today can be returned tomorrow without a late fee. The reading room on the second floor will also be unavailable all day. We are sorry for the inconvenience, and we will reopen at nine tomorrow morning as usual."]],
+ q:"What can library users do?",
+ choices:["Use the reading room until five o'clock.","Return today's books tomorrow without paying extra.","Borrow books until nine o'clock tonight.","Use the library as usual today."],
+ answer:1,
+ explain:"アナウンスは「誰に・何を・いつまでに」。今日が期限の本は明日返しても延滞料なし、が聞き取りポイントです。",
+ scriptJa:"お知らせします。市立図書館は建物のメンテナンスのため、本日5時に早めに閉館します。今日が返却期限の本は、延滞料なしで明日返却できます。2階の閲覧室も終日利用できません。ご不便をおかけしますが、明日朝9時に通常通り開館します。"
+},
+{
+ id:"l6", part:"第2部・文", scene:"人物の話・健康",
+ lines:[["N","Mika used to get tired easily and often caught colds. Last spring, her doctor advised her to exercise regularly. She started jogging for twenty minutes every morning before school. At first, it was hard for her to get up early, but after a month, she began to enjoy it. Now she feels stronger, and she has not caught a cold this year."]],
+ q:"Why did Mika start jogging?",
+ choices:["Because she wanted to join a sports team.","Because her doctor told her to exercise.","Because her friends invited her.","Because she wanted to lose weight."],
+ answer:1,
+ explain:"人物の話は「問題→行動→結果」。行動の理由は doctor advised her to exercise regularly です。",
+ scriptJa:"ミカは疲れやすく、よく風邪をひいていました。去年の春、医者に定期的に運動するよう勧められました。彼女は毎朝登校前に20分ジョギングを始めました。最初は早起きが大変でしたが、1か月後には楽しめるようになりました。今は体が丈夫に感じられ、今年は風邪をひいていません。"
+},
+{
+ id:"l7", part:"第2部・文", scene:"説明文・自然科学",
+ lines:[["N","Bees play an important role in farming. When bees visit flowers to collect nectar, they carry pollen from one flower to another. This helps plants make seeds and fruit. In fact, about one-third of the food we eat depends on bees and other insects. Recently, however, the number of bees has been decreasing because of pesticides and loss of habitat."]],
+ q:"What is one thing we learn about bees?",
+ choices:["They make about one-third of our food directly.","They help plants produce seeds and fruit.","Their numbers are increasing these days.","They are harmful to farming."],
+ answer:1,
+ explain:"正解は放送の言い換え（helps plants make seeds and fruit）。「3分の1の食べ物が依存する」を「直接作る」と変えた選択肢は引っかけです。",
+ scriptJa:"ミツバチは農業で重要な役割を果たしています。花の蜜を集める際に花粉を運び、植物が種や実を作るのを助けます。実際、私たちの食べ物の約3分の1はミツバチなどの昆虫に依存しています。しかし最近、農薬や生息地の減少でミツバチの数が減っています。"
+},
+{
+ id:"l8", part:"第2部・文", scene:"アナウンス・催し",
+ lines:[["N","Welcome to the town festival. The dance performance that was planned for three o'clock will now start at four because of the rain. Food stalls will stay open until eight in the evening. If you lose something during the festival, please come to the information tent near the main gate. Thank you, and enjoy the festival."]],
+ q:"What has changed about the festival?",
+ choices:["The food stalls will close earlier than planned.","The dance performance will start one hour later.","The festival will be canceled because of rain.","The information tent has moved to another place."],
+ answer:1,
+ explain:"ダンスは3時→4時に変更。時刻の変更はアナウンスの頻出ポイントです。",
+ scriptJa:"町のお祭りへようこそ。3時に予定していたダンス公演は、雨のため4時開始に変更します。屋台は夜8時まで開いています。落とし物をした方は、正門近くの案内テントへお越しください。お祭りをお楽しみください。"
+}
+];
+
+// ===== ライティング（大問4: 要約45〜55語 / 大問5: 意見英作文80〜100語 形式・オリジナル） =====
+const WRITING_SUMMARY = [
+{
+ id:"ws1", title:"要約① Online Classes", theme:"教育・テクノロジー（頻出）",
+ passage:`Online classes have become common in many schools. Students can join lessons from home using computers or tablets. One advantage is that they do not need to spend time traveling to school, so they can use that time for studying or resting. Also, students who live far away can take classes from good teachers in other cities.
+
+However, online classes also have some problems. It is harder for teachers to see whether students are really listening, and some students find it difficult to concentrate at home. In addition, students have fewer chances to talk with their classmates face to face.`,
+ model:"Online classes let students learn from home, saving travel time and giving students in distant areas access to good teachers.\n\nHowever, teachers cannot easily check whether students are listening, some students find it hard to concentrate at home, and there are fewer chances to talk with classmates face to face.",
+ modelWords:50,
+ points:"型：テーマ＋メリット2つ＋デメリット。自分の意見は書かない。本文の語をそのまま写さず、言い換える（traveling → travel time など）。"
+},
+{
+ id:"ws2", title:"要約② Reducing Plastic Packaging", theme:"環境（頻出）",
+ passage:`Many supermarkets are trying to reduce plastic packaging. Some stores sell vegetables without plastic bags, and others encourage customers to bring their own containers. These efforts can reduce the amount of plastic waste that harms the ocean and sea animals. Customers can also save money because stores do not need to pay for packaging.
+
+On the other hand, plastic packaging has some useful roles. It keeps food fresh for a longer time and protects it from damage during transportation. Without packaging, more food might be wasted. Therefore, stores need to find a balance between reducing plastic and protecting food.`,
+ model:"Supermarkets are reducing plastic packaging by selling food without bags and encouraging customers to bring containers. This cuts plastic waste that harms sea life and can save money.\n\nHowever, packaging keeps food fresh and protects it during transportation, so stores must balance reducing plastic with preventing food waste.",
+ modelWords:48,
+ points:"However / On the other hand の後がデメリット側。要約にも必ず入れる。最後の結論（バランス）まで拾えると強い。"
+},
+{
+ id:"ws3", title:"要約③ Social Media and Young People", theme:"SNS・若者（頻出）",
+ passage:`Social media is now a part of daily life for many young people. It allows them to communicate with friends easily and get information about the world quickly. Some students also use it to learn new skills, such as cooking or drawing, by watching videos made by experts.
+
+At the same time, there are concerns about social media. Spending too much time on it can reduce study time and sleep. Also, young people may compare themselves with others online and feel stressed. For these reasons, experts say it is important to set rules for how long and how often to use social media.`,
+ model:"Social media helps young people communicate with friends, get information quickly, and learn skills from expert videos.\n\nHowever, using it too much can cut study time and sleep, and comparing themselves with others online may cause stress. Experts therefore recommend setting rules for its use.",
+ modelWords:45,
+ points:"メリットは3つあるが、短い文にまとめて全部入れるか、大事な2つに絞るかどちらでもよい。45〜55語に収める練習を。"
+},
+{
+ id:"ws4", title:"要約④ Working Abroad", theme:"働き方・国際（頻出）",
+ passage:`More young people in Japan are interested in working abroad. Working in another country gives them a chance to improve their language skills and experience a different culture. It can also help their careers, because many companies value employees who can work with people from various backgrounds.
+
+However, working abroad is not always easy. Language barriers can make daily life and work stressful, and living far from family and friends can make people feel lonely. In addition, the cost of living in some countries is very high. People need to prepare carefully before they decide to move.`,
+ model:"Working abroad attracts many young Japanese people because it improves language skills, offers experience of another culture, and can help their careers.\n\nHowever, language barriers, loneliness away from family and friends, and high living costs can make it difficult, so careful preparation is necessary before they move abroad.",
+ modelWords:48,
+ points:"理由の列挙は because / by -ing でつなぐと語数を節約できる。最後の一文（準備が必要）まで入れると締まる。"
+}
+];
+
+const WRITING_OPINION = [
+{ id:"wo1", topic:"Some people say that using AI to practice a foreign language is a good idea. Do you agree with this opinion?",
+  points:["Cost","Technology","Communication"],
+  model:"I agree that using AI to practice a foreign language is a good idea.\n\nFirst, AI programs are available at any time, so students can practice speaking whenever they want without worrying about making mistakes.\n\nSecond, many AI services are cheaper than private lessons, which makes language learning easier for people who cannot pay much money. Students can also repeat the same lesson many times until they feel confident.\n\nFor these reasons, I believe AI is a useful tool for practicing a foreign language.",
+ modelWords:84, note:"80〜100語の型。理由1・理由2・結論の4段落構成をそのまま真似てよい。" },
+{ id:"wo2", topic:"Do you think popular tourist places should limit the number of visitors?",
+  points:["The environment","Local people","Income"],
+  model:"I think popular tourist places should limit the number of visitors.\n\nFirst, too many visitors can damage nature and historic buildings, and it is difficult to repair them once they are destroyed.\n\nSecond, local people may suffer from crowded streets and noise in their daily lives at school and at home. Although tourism brings income, protecting the places and the people who live there is more important. Some cities already use reservation systems, and they seem to work well.\n\nTherefore, limiting visitors is a good idea.",
+ modelWords:86, note:"反対側の意見（収入）にも一文触れると、構成が強くなる。" },
+{ id:"wo3", topic:"Some people say that schools should allow students to use smartphones during lunch breaks. What do you think about that?",
+  points:["Communication","Study","Rules"],
+  model:"I think schools should allow students to use smartphones during lunch breaks.\n\nFirst, lunch breaks are free time, and students should be able to relax and communicate with their friends.\n\nSecond, smartphones can be useful tools for checking information or studying English words. Of course, schools need clear rules so that students do not use them during classes. Students can learn to control themselves if the rules are clear and fair. With such rules, allowing smartphones at lunch is reasonable.",
+ modelWords:80, note:"「条件付き賛成」（ルールがあればOK）は書きやすい型。" },
+{ id:"wo4", topic:"Do you think more companies will use online interviews in the future?",
+  points:["Cost","Technology","Communication"],
+  model:"I think more companies will use online interviews in the future.\n\nFirst, online interviews save time and money because neither companies nor applicants need to travel.\n\nSecond, technology for video calls has improved, so people can communicate smoothly even from far away. Although it may be harder to understand an applicant's personality online, the advantages are greater. Many young people are already used to talking through screens in daily life. This is especially helpful for people who live far from big cities.\n\nTherefore, online interviews will become more common.",
+ modelWords:89, note:"Do you think ... will ...? 型は「未来予測」。理由は費用・技術の2観点が使いやすい。" },
+{ id:"wo5", topic:"Some people say that people should buy more environmentally friendly products. Do you agree with this opinion?",
+  points:["The environment","Cost","Quality"],
+  model:"I agree that people should buy more environmentally friendly products.\n\nFirst, choosing such products reduces plastic waste and helps protect nature for the future.\n\nSecond, if many people buy them, companies will produce more of them, and their prices may become lower. Although these products are sometimes expensive, our daily choices can change society. Even small choices, repeated every day, can make a big difference to the environment in the future. If prices fall, even more people will choose them.\n\nFor these reasons, I support this opinion.",
+ modelWords:87, note:"環境はPOINTS最頻出。理由は「自然保護＋企業の行動変化」の組み合わせが鉄板。" },
+{ id:"wo6", topic:"Do you think it is important for students to set goals when they start a new activity?",
+  points:["Motivation","Time","Skills"],
+  model:"I think it is important for students to set goals when they start a new activity.\n\nFirst, a clear goal helps students keep their motivation when practice becomes difficult.\n\nSecond, goals make it easier to plan how to use their time and what skills they need to improve. Without a goal, students may give up quickly. A goal does not need to be big; a small one is enough for anyone to start with.\n\nTherefore, setting goals is very important for success.",
+ modelWords:82, note:"抽象的なトピックは「やる気＋計画」の2理由で書ける。" }
+];
+
+// ===== Speaking（二次面接 No.1〜4 形式・オリジナル） =====
+const SPEAKING_CARDS = [
+{ id:"s1", type:"No.1形式・パッセージ質問", q:"Passage: \"Many cities are planting trees along streets. Trees give shade in summer and clean the air. In this way, they make cities more comfortable places to live.\" — Why are many cities planting trees along streets?",
+  hint:"No.1は Why? なら Because ...、How? なら By -ing ... で答える。答えはパッセージの中にある。",
+  model:"Because trees give shade in summer and clean the air, making cities more comfortable places to live." },
+{ id:"s2", type:"No.1形式・パッセージ質問", q:"Passage: \"Some libraries lend not only books but also tools and sports equipment. By doing so, they help people save money and reduce waste.\" — How do some libraries help people save money?",
+  hint:"How? には By -ing ...（～することによって）で答えるのが型。",
+  model:"By lending tools and sports equipment as well as books. People do not need to buy them, so they can save money." },
+{ id:"s3", type:"No.2形式・イラスト説明", q:"3コマの場面を想像して説明してください。①男の子が自転車のタイヤがパンクしているのに気づく ②近くの自転車屋へ押して歩く ③修理してもらい、笑顔で乗って帰る",
+  hint:"No.2は過去形で統一。「One day, ... / Then, ... / Finally, ...」の流れで、人物の気持ちも一言入れると情報量が増える。",
+  model:"One day, a boy noticed that his bicycle had a flat tire. He pushed it to a bicycle shop near his house. The shopkeeper repaired the tire, and finally, the boy rode home with a big smile." },
+{ id:"s4", type:"No.2形式・イラスト説明", q:"3コマの場面を想像して説明してください。①女の子が雨の日に傘を忘れて困っている ②友達が自分の傘に入れてあげる ③二人で笑いながら歩いて帰る",
+  hint:"主語をそろえて過去形で。最後に気持ち（She was happy.）を足すと締まる。",
+  model:"One rainy day, a girl realized that she had forgotten her umbrella and looked worried. Her friend offered to share an umbrella with her. They walked home together, laughing and talking." },
+{ id:"s5", type:"No.3形式・意見（関連テーマ）", q:"Some people say that students should wear school uniforms. What do you think about that?",
+  hint:"型：I agree/disagree. → 理由1（First, ...）→ 理由2（Second/Also, ...）。理由は日常のことでOK。",
+  model:"I agree.\n\nFirst, uniforms save time in the morning because students do not need to choose clothes. Also, everyone looks equal, so students do not compare their clothes with others." },
+{ id:"s6", type:"No.3形式・意見（関連テーマ）", q:"Some people say that online classes are better than going to school. What do you think?",
+  hint:"どちらを選んでもよい。大事なのは理由2つを言い切ること。",
+  model:"I disagree.\n\nFirst, at school, students can ask teachers questions directly and understand lessons better. Also, they can make friends and learn how to work with others, which is difficult online." },
+{ id:"s7", type:"No.3形式・意見（関連テーマ）", q:"Some people say that recycling is not enough to solve the garbage problem. What do you think about that?",
+  hint:"環境テーマは頻出。「減らす（reduce）」まで言えると一歩進んだ答えになる。",
+  model:"I agree. Recycling is important, but we also need to reduce the amount of garbage itself. For example, we should use reusable bags and bottles instead of plastic ones." },
+{ id:"s8", type:"No.3形式・意見（関連テーマ）", q:"Some people say that AI will take over many jobs in the future. What do you think?",
+  hint:"テクノロジー×仕事は頻出。「人間にしかできない仕事」に触れると強い。",
+  model:"I think AI will change many jobs, but it will not take over all of them. Jobs that need human feelings, such as nursing and teaching, will still need people. We should learn how to use AI well." },
+{ id:"s9", type:"No.4形式・意見（一般テーマ）", q:"Today, many people buy things online. Do you think more people will shop online in the future?",
+  hint:"No.4は Yes/No → 理由。For example で具体例を入れると情報量が増える。",
+  model:"Yes, I do. Online shopping is convenient because people can buy things at any time without going out. Also, delivery services are getting faster, so more people will choose to shop online." },
+{ id:"s10", type:"No.4形式・意見（一般テーマ）", q:"Do you think people should exercise every day?",
+  hint:"健康テーマ。理由は「体＋心」の2方向で作りやすい。",
+  model:"Yes, I do. Exercise keeps our bodies healthy and prevents disease. Also, moving our bodies reduces stress, so we can sleep better and feel happier." },
+{ id:"s11", type:"No.4形式・意見（一般テーマ）", q:"Today, many students use smartphones for a long time. Do you think this is a problem?",
+  hint:"スマホテーマは頻出。問題点は「勉強時間・睡眠・目」のどれか2つで十分。",
+  model:"Yes, I do. If students use smartphones too long, they have less time to study and sleep. Also, looking at a screen for hours is bad for their eyes. They should set rules for using them." },
+{ id:"s12", type:"No.4形式・意見（一般テーマ）", q:"Do you think the government should do more to promote solar energy?",
+  hint:"エネルギー・環境テーマ。理由は「クリーン＋他国に依存しない」など。",
+  model:"Yes, I do. Solar energy is clean and does not produce carbon dioxide. Also, Japan has many sunny days, so it is a good way to make electricity without depending on other countries." }
+];
+
+
+// ===== 全部入りセクション UI =====
+let sectionTimer=null, sectionStart=0;
+function stopSectionTimer(){ if(sectionTimer){clearInterval(sectionTimer);sectionTimer=null;} if(window.speechSynthesis) speechSynthesis.cancel(); }
+function startElapsed(id){
+  stopSectionTimer(); sectionStart=Date.now();
+  const el=document.getElementById(id); if(!el) return;
+  const tick=()=>{ const s=Math.floor((Date.now()-sectionStart)/1000); el.textContent='経過 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+  tick(); sectionTimer=setInterval(tick,1000);
+}
+function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function showSection(name){
+  stopSectionTimer();
+  ['view-home','view-quiz','view-result'].forEach(v=>document.getElementById(v).classList.add('hidden'));
+  const box=document.getElementById('view-section'); box.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='reading') renderReadingHome(box);
+  else if(name==='listening') renderListeningHome(box);
+  else if(name==='writing') renderWritingHome(box);
+  else if(name==='speaking') renderSpeakingHome(box);
+  else if(name==='official') renderOfficial(box);
+}
+function sectionHead(title, sub){
+  return '<button class="chip" onclick="stopSectionTimer();goHome()">← ホームに戻る</button><div style="height:14px"></div>'
+    +'<div class="qcard"><div style="font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--teal)">EIKEN GRADE 2</div>'
+    +'<h2 style="margin:6px 0 4px;font-size:24px">'+title+'</h2><p style="color:var(--muted);font-size:13.5px;margin:0">'+sub+'</p></div>';
+}
+
+// --- Reading ---
+function renderReadingHome(box){
+  box.innerHTML=sectionHead('長文読解','大問2（空所補充・6問）と大問3（内容一致・8問）の形式。空所は接続表現の向き、内容一致は「言い換え」と「過剰表現（only/always/never）」の消去がカギです。目安は大問2が15分、大問3が25分。')
+   +'<div class="setlist">'+READING_SETS.map((s,i)=>'<button class="navbtn" onclick="openReading('+i+')"><strong>'+s.title+'</strong><span>'+s.kind+' ／ '+s.theme+' ／ '+s.questions.length+'問</span></button>').join('')+'</div>';
+}
+let readingState=null;
+function openReading(i){
+  const s=READING_SETS[i]; readingState={set:s,answers:{}};
+  const box=document.getElementById('view-section');
+  const passageHtml=esc(s.passage).replace(/\( (\d+) \)/g,'<span class="blank">($1)</span>');
+  box.innerHTML=sectionHead(s.title, s.kind+' ／ '+s.theme+'　<span class="timer" id="r-timer"></span>')
+   +'<div class="qcard" style="margin-top:14px"><div class="passage">'+passageHtml+'</div>'
+   + s.questions.map((q,qi)=>'<div class="qblock"><div class="qtext">Q'+(qi+1)+'. '+esc(q.q)+'</div><div class="choices">'
+      + q.choices.map((c,ci)=>'<button class="choice" id="rc-'+qi+'-'+ci+'" onclick="pickReading('+qi+','+ci+')">'+String.fromCharCode(65+ci)+'. &nbsp;'+esc(c)+'</button>').join('')
+      +'</div><div class="explain" id="re-'+qi+'"></div></div>').join('')
+   +'<div class="actions"><button class="btn" onclick="checkReading()">答え合わせ</button><button class="btn secondary" onclick="showSection(\'reading\')">セット一覧へ</button></div>'
+   +'<div class="explain" id="r-translation"><b>要点・和訳</b><br>'+esc(s.translation)+'</div></div>';
+  startElapsed('r-timer');
+}
+function pickReading(qi,ci){
+  readingState.answers[qi]=ci;
+  readingState.set.questions[qi].choices.forEach((_,i)=>{
+    const b=document.getElementById('rc-'+qi+'-'+i);
+    b.style.borderColor = i===ci ? 'var(--teal)' : '';
+    b.style.background = i===ci ? 'var(--teal2)' : '';
+  });
+}
+function checkReading(){
+  const s=readingState.set; let score=0;
+  s.questions.forEach((q,qi)=>{
+    const picked=readingState.answers[qi];
+    if(picked===q.answer) score++;
+    q.choices.forEach((_,ci)=>{
+      const b=document.getElementById('rc-'+qi+'-'+ci); b.disabled=true;
+      if(ci===q.answer) b.classList.add('correct');
+      else if(ci===picked) b.classList.add('wrong');
+    });
+    const ex=document.getElementById('re-'+qi);
+    ex.innerHTML=(picked===q.answer?'⭕ 正解。':'❌ 正解は '+String.fromCharCode(65+q.answer)+'。')+' '+esc(q.explain);
+    ex.classList.add('show');
+  });
+  document.getElementById('r-translation').classList.add('show');
+  const t=document.getElementById('r-timer');
+  if(t) t.textContent+='　・　結果 '+score+' / '+s.questions.length;
+  stopSectionTimer();
+}
+
+// --- Listening ---
+function renderListeningHome(box){
+  box.innerHTML=sectionHead('リスニング','第1部（会話15問）と第2部（文15問）の形式。本番は放送1回・解答10秒。先に選択肢を読んで質問を予想し、会話は最後の決定、文は「問題→行動→結果」を聞き取ります。正解は言い換えで出ることが多いです。')
+   +'<div class="setlist">'+LISTENING_SETS.map((s,i)=>'<button class="navbtn" onclick="openListening('+i+')"><strong>'+s.part+'：'+s.scene+'</strong><span>音声を聞いて4択に答える</span></button>').join('')+'</div>';
+}
+let listeningState=null;
+function openListening(i){
+  const s=LISTENING_SETS[i]; listeningState={set:s,plays:0,picked:null,checked:false};
+  const box=document.getElementById('view-section');
+  box.innerHTML=sectionHead(s.part+'：'+s.scene,'まず選択肢を読んでから再生。本番は1回だけなので、まず1回で答えてみてください。')
+   +'<div class="qcard" style="margin-top:14px">'
+   +'<div class="qtext">Q. '+esc(s.q)+'</div>'
+   +'<div class="choices">'+s.choices.map((c,ci)=>'<button class="choice" id="lc-'+ci+'" onclick="pickListening('+ci+')">'+String.fromCharCode(65+ci)+'. &nbsp;'+esc(c)+'</button>').join('')+'</div>'
+   +'<div class="actions" style="flex-wrap:wrap"><button class="btn" style="width:auto" onclick="playListening()">▶ 音声を再生</button>'
+   +'<button class="btn secondary" style="width:auto" onclick="checkListening()">答え合わせ</button>'
+   +'<span class="wordcount" id="l-plays">再生 0回</span></div>'
+   +'<button class="btn dontknow" onclick="showScript()">音声が聞こえない・スクリプトを表示する</button>'
+   +'<div class="explain" id="l-explain"></div>'
+   +'<div class="scriptbox hidden" id="l-script"></div>'
+   +'<div class="actions"><button class="btn secondary" onclick="showSection(\'listening\')">問題一覧へ</button></div></div>';
+}
+function pickListening(ci){
+  if(listeningState.checked) return;
+  listeningState.picked=ci;
+  listeningState.set.choices.forEach((_,i)=>{
+    const b=document.getElementById('lc-'+i);
+    b.style.borderColor=i===ci?'var(--teal)':'';
+    b.style.background=i===ci?'var(--teal2)':'';
+  });
+}
+function playListening(){
+  const s=listeningState.set;
+  if(!('speechSynthesis' in window)){ showScript(); alert('この端末では音声読み上げが使えないため、スクリプトを表示しました。'); return; }
+  speechSynthesis.cancel();
+  listeningState.plays++;
+  document.getElementById('l-plays').textContent='再生 '+listeningState.plays+'回'+(listeningState.plays>1?'（本番は1回）':'');
+  const voices=speechSynthesis.getVoices().filter(v=>v.lang && v.lang.startsWith('en'));
+  s.lines.forEach(line=>{
+    const u=new SpeechSynthesisUtterance(line[1]);
+    u.lang='en-US'; u.rate=0.95;
+    u.pitch = line[0]==='W' ? 1.15 : (line[0]==='M' ? 0.85 : 1.0);
+    if(voices.length) u.voice=voices[line[0]==='W' && voices.length>1 ? 1 : 0];
+    speechSynthesis.speak(u);
+  });
+}
+function showScript(){
+  const s=listeningState.set;
+  const box=document.getElementById('l-script');
+  box.innerHTML='<b>スクリプト</b>\n'+s.lines.map(l=>(l[0]==='N'?'':l[0]+': ')+esc(l[1])).join('\n')
+    +'\n\n<b>和訳</b>\n'+esc(s.scriptJa);
+  box.classList.remove('hidden');
+}
+function checkListening(){
+  const s=listeningState.set;
+  if(listeningState.picked===null){ alert('まず選択肢を選んでください。'); return; }
+  listeningState.checked=true;
+  s.choices.forEach((_,ci)=>{
+    const b=document.getElementById('lc-'+ci); b.disabled=true;
+    if(ci===s.answer) b.classList.add('correct');
+    else if(ci===listeningState.picked) b.classList.add('wrong');
+  });
+  const ex=document.getElementById('l-explain');
+  ex.innerHTML=(listeningState.picked===s.answer?'⭕ 正解。':'❌ 正解は '+String.fromCharCode(65+s.answer)+'。')+' '+esc(s.explain)
+    +'<br><span style="color:var(--muted)">再生 '+listeningState.plays+'回。スクリプトを見ながらもう一度聞くと、聞き取れなかった音が分かります。</span>';
+  ex.classList.add('show');
+  showScript();
+}
+
+// --- Writing ---
+function renderWritingHome(box){
+  box.innerHTML=sectionHead('ライティング','大問4・要約（45〜55語）と大問5・意見英作文（80〜100語、意見＋理由2つ）。POINTSは環境・費用・技術・健康の観点が頻出です。')
+   +'<div class="qcard" style="margin-top:14px"><h3 style="margin-top:0">型テンプレート</h3>'
+   +'<div class="template"><b>要約の型</b>：テーマ文 → メリット（First / Also）→ However, デメリット → 結論。自分の意見は書かない。本文の丸写しではなく言い換える。</div>'
+   +'<div class="template"><b>意見英作文の型</b>：I agree/disagree that ... . → First, 理由1. For example, ... . → Second, 理由2. → For these reasons, I believe ... .（4段落・80〜100語）</div>'
+   +'<div class="template"><b>使える表現</b>：As a result, / In addition, / On the other hand, / For instance, / It is important to ... / play an important role in ... / lead to ... / deal with ... / in order to ... / be responsible for ...</div></div>'
+   +'<div class="setlist"><button class="navbtn" onclick="openWritingList(\'summary\')"><strong>要約 練習（4題）</strong><span>45〜55語・メリット/デメリット型</span></button>'
+   +'<button class="navbtn" onclick="openWritingList(\'opinion\')"><strong>意見英作文 練習（6題）</strong><span>80〜100語・頻出トピック＋POINTS付き</span></button></div>';
+}
+function openWritingList(kind){
+  const box=document.getElementById('view-section');
+  const list = kind==='summary' ? WRITING_SUMMARY : WRITING_OPINION;
+  box.innerHTML=sectionHead(kind==='summary'?'要約 練習':'意見英作文 練習','時間を測って書いてみてください（要約15分・英作文25分が目安）。')
+   +'<div class="setlist">'+list.map((s,i)=>'<button class="navbtn" onclick="openWriting(\''+kind+'\','+i+')"><strong>'+esc(kind==='summary'?s.title:s.topic)+'</strong><span>'+esc(kind==='summary'?s.theme:'POINTS: '+s.points.join(' / '))+'</span></button>').join('')+'</div>';
+}
+let writingState=null;
+function openWriting(kind,i){
+  const s=(kind==='summary'?WRITING_SUMMARY:WRITING_OPINION)[i];
+  writingState={kind,item:s};
+  const target = kind==='summary' ? [45,55] : [80,100];
+  const box=document.getElementById('view-section');
+  box.innerHTML=sectionHead(kind==='summary'?s.title:'意見英作文', (kind==='summary'?s.theme:'POINTS: '+s.points.join(' / '))+'　<span class="timer" id="w-timer"></span>')
+   +'<div class="qcard" style="margin-top:14px">'
+   + (kind==='summary'
+      ? '<div class="passage" style="font-size:16px">'+esc(s.passage)+'</div><p class="hint">上の英文を45〜55語の英語で要約してください。</p>'
+      : '<div class="qtext">TOPIC: '+esc(s.topic)+'</div><p class="hint">POINTS: '+s.points.join(' / ')+'（使わなくてもよい）。意見と理由2つを80〜100語で。</p>')
+   +'<textarea class="input" id="w-text" placeholder="ここに英語で書いてください" oninput="updateWordCount('+target[0]+','+target[1]+')"></textarea>'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="wordcount" id="w-count">0 words（目安 '+target[0]+'〜'+target[1]+'語）</span></div>'
+   +'<div class="actions" style="flex-wrap:wrap"><button class="btn" style="width:auto" onclick="copyForCorrection()">添削用にコピーする</button>'
+   +'<button class="btn secondary" style="width:auto" onclick="document.getElementById(\'w-model\').classList.toggle(\'show\')">模範解答を見る</button></div>'
+   +'<p class="hint" id="w-copied"></p>'
+   +'<div class="explain" id="w-model"><b>模範解答（'+s.modelWords+'語）</b><br><span class="passage" style="font-size:15.5px">'+esc(s.model).replace(/\n/g,'<br>')+'</span><br><br>'+esc(kind==='summary'?s.points:s.note)+'</div>'
+   +'<div class="actions"><button class="btn secondary" onclick="openWritingList(\''+kind+'\')">課題一覧へ</button></div></div>';
+  startElapsed('w-timer');
+}
+function updateWordCount(min,max){
+  const t=document.getElementById('w-text').value.trim();
+  const n=t? t.split(/\s+/).length : 0;
+  const el=document.getElementById('w-count');
+  el.textContent=n+' words（目安 '+min+'〜'+max+'語）';
+  el.className='wordcount'+(n>=min&&n<=max?' ok':'');
+}
+function copyForCorrection(){
+  const s=writingState.item, kind=writingState.kind;
+  const text=document.getElementById('w-text').value.trim();
+  if(!text){ alert('まず英文を書いてください。'); return; }
+  const task = kind==='summary' ? '英検2級・要約（45〜55語）\n課題文:\n'+s.passage : '英検2級・意見英作文（80〜100語）\nTOPIC: '+s.topic+'\nPOINTS: '+s.points.join(' / ');
+  const payload='なぎ、英検2級ライティングの添削をお願いします。内容・構成・語い・文法の観点で、直すところと理由を教えてください。\n\n'+task+'\n\n私の答案（'+text.split(/\s+/).length+'語）:\n'+text;
+  const done=()=>{ document.getElementById('w-copied').textContent='コピーしました。Muse（なぎ）のチャットに貼り付けて送ると添削してもらえます。'; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(payload).then(done).catch(()=>fallbackCopy(payload,done));
+  } else fallbackCopy(payload,done);
+}
+function fallbackCopy(text,done){
+  const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+  ta.select(); try{ if(document.execCommand && document.execCommand('copy')) done(); else throw new Error('copy unavailable'); }catch(e){ alert('コピーできませんでした。答案を長押しで選択して手動でコピーしてください。'); }
+  document.body.removeChild(ta);
+}
+
+// --- Speaking ---
+function renderSpeakingHome(box){
+  box.innerHTML=sectionHead('Speaking Q&A','面接は音読＋質問4問（No.1パッセージ、No.2イラスト説明、No.3関連テーマの意見、No.4一般テーマの意見）。Q&Aが配点の大半です。まず結論、理由は2つ、が型です。')
+   +'<div class="setlist">'+SPEAKING_CARDS.map((s,i)=>'<button class="navbtn" onclick="openSpeaking('+i+')"><strong>'+s.type+'</strong><span>'+esc(s.q.slice(0,70))+'…</span></button>').join('')+'</div>';
+}
+let speakingState=null;
+function openSpeaking(i){
+  const s=SPEAKING_CARDS[i]; speakingState={item:s};
+  const box=document.getElementById('view-section');
+  box.innerHTML=sectionHead(s.type,'声に出して答えてみてください。考える時間は20秒が目安です。')
+   +'<div class="qcard" style="margin-top:14px"><div class="passage" style="font-size:17px">'+esc(s.q)+'</div>'
+   +'<div class="template"><b>型ヒント</b>：'+esc(s.hint)+'</div>'
+   +'<div class="actions" style="flex-wrap:wrap"><button class="btn" style="width:auto" onclick="startThinkTimer()">考える時間 20秒スタート</button>'
+   +'<span class="timer" id="s-timer"></span></div>'
+   +'<details><summary>模範解答を見る</summary><div class="scriptbox">'+esc(s.model)+'</div></details>'
+   +'<div class="actions"><button class="btn secondary" onclick="showSection(\'speaking\')">カード一覧へ</button></div></div>';
+}
+function startThinkTimer(){
+  stopSectionTimer();
+  let left=20; const el=document.getElementById('s-timer');
+  const tick=()=>{ el.textContent=left>0?('あと '+left+'秒'):'答えてみよう！'; if(left<=0){clearInterval(sectionTimer);sectionTimer=null;} left--; };
+  tick(); sectionTimer=setInterval(tick,1000);
+}
+
+// --- 公式過去問で実戦 ---
+function renderOfficial(box){
+  box.innerHTML=sectionHead('公式過去問で実戦','英検公式サイトでは直近3回分の過去問PDF・リスニング音源・解答が公開されています。問題文は公式サイトで開いて解き、ここではタイマーと自己採点シートを使ってください。')
+   +'<div class="qcard" style="margin-top:14px">'
+   +'<p style="margin-top:0"><a href="https://www.eiken.or.jp/eiken/exam/grade_2/" target="_blank" rel="noopener"><b>英検公式サイト「2級の過去問・試験内容」を開く →</b></a><br><span style="color:var(--muted);font-size:13px">過去問PDF・リスニング音源・解答、二次試験サンプル問題への導線があります。</span></p>'
+   +'<p><a href="https://www.eiken.or.jp/eiken/exam/kakomon/2026-2-1ji_2kyu.pdf" target="_blank" rel="noopener"><b>2026年度第2回 一次試験 2級 問題PDF（公式）を開く →</b></a><br><span style="color:var(--muted);font-size:13px">前回受けた回と同じ時期の問題です。形式と難易度の確認、解き直しにどうぞ。解答・リスニング音源は上の公式ページから。</span></p>'
+   +'<div class="template"><b>解き方のコツ</b><br>・リーディング＋ライティング85分：大問1を15分、大問2を15分、大問3を25分、要約15分、英作文25分が目安。分からない問題に止まらない。<br>・リスニングは放送1回：選択肢を先読みして質問を予想。会話は最後の決定、文は理由と結果を聞く。<br>・採点後は、間違えた問題を「語彙／接続表現／言い換え／聞き取り」のどれで落としたか分けて記録すると、次にやることが決まります。</div>'
+   +'<h3>自己採点シート</h3><p class="hint">自分の答えと、公式サイトの解答を見て正解を入力してください（1〜4）。問題文はここには載せていません。</p>'
+   +'<div class="word-tools"><button class="chip active" id="off-r" onclick="officialMode(\'reading\')">リーディング31問</button><button class="chip" id="off-l" onclick="officialMode(\'listening\')">リスニング30問</button><span class="timer" id="off-timer"></span><button class="chip" onclick="startElapsed(\'off-timer\')">タイマー開始</button></div>'
+   +'<div id="off-sheet"></div>'
+   +'<div class="actions" style="flex-wrap:wrap"><button class="btn" style="width:auto" onclick="scoreOfficial()">採点する</button><span class="wordcount" id="off-result"></span></div>'
+   +'</div>';
+  officialMode('reading');
+}
+let officialState={mode:'reading',n:31};
+function officialMode(mode){
+  officialState={mode:mode,n:mode==='reading'?31:30};
+  document.getElementById('off-r').classList.toggle('active',mode==='reading');
+  document.getElementById('off-l').classList.toggle('active',mode==='listening');
+  let html='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">';
+  for(let i=1;i<=officialState.n;i++){
+    html+='<div style="border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface2)"><b style="font-size:12px">No.'+i+'</b><br>'
+      +'<label style="font-size:11px;color:var(--muted)">自分</label> <input class="input" style="padding:6px;font-size:14px;width:52px;display:inline-block" inputmode="numeric" maxlength="1" id="off-my-'+i+'" placeholder="1-4"> '
+      +'<label style="font-size:11px;color:var(--muted)">正解</label> <input class="input" style="padding:6px;font-size:14px;width:52px;display:inline-block" inputmode="numeric" maxlength="1" id="off-ans-'+i+'" placeholder="1-4">'
+      +'<div id="off-mark-'+i+'" style="font-size:12px;font-weight:800"></div></div>';
+  }
+  document.getElementById('off-sheet').innerHTML=html+'</div>';
+  document.getElementById('off-result').textContent='';
+}
+function scoreOfficial(){
+  let score=0, answered=0; const missed=[];
+  for(let i=1;i<=officialState.n;i++){
+    const my=document.getElementById('off-my-'+i).value.trim();
+    const ans=document.getElementById('off-ans-'+i).value.trim();
+    const mark=document.getElementById('off-mark-'+i);
+    if(my && ans){ answered++; if(my===ans){score++; mark.textContent='⭕'; mark.style.color='var(--green)';} else {missed.push(i); mark.textContent='❌ 正解 '+ans; mark.style.color='var(--red)';} }
+    else mark.textContent='';
+  }
+  const label=officialState.mode==='reading'?'リーディング':'リスニング';
+  document.getElementById('off-result').textContent=answered? (label+' '+score+' / '+answered+'問正解'+(missed.length?'（間違い: No.'+missed.join(', No.')+'）':'・全問正解！')) : '自分の答えと正解を入力してください。';
+  stopSectionTimer();
+}
+
+// --- 苦手の保存（語彙） ---
+const MISSED_KEY='eiken2-missed-v1';
+function saveMissed(list){
+  try{
+    const prev=JSON.parse(localStorage.getItem(MISSED_KEY)||'[]');
+    const ids=[...new Set([...prev, ...list.map(v=>v.id)])];
+    localStorage.setItem(MISSED_KEY, JSON.stringify(ids));
+  }catch(e){}
+}
+function retrySavedMissed(){
+  let ids=[]; try{ ids=JSON.parse(localStorage.getItem(MISSED_KEY)||'[]'); }catch(e){}
+  const list=VOCAB.filter(v=>ids.includes(v.id));
+  if(!list.length){ alert('保存された苦手はまだありません。語彙ドリルで間違えた語がここにたまります。'); return; }
+  begin('choice', shuffle(list));
+}
+function clearSavedMissed(){
+  try{ localStorage.removeItem(MISSED_KEY); }catch(e){}
+  alert('保存した苦手を消しました。');
+}
+
 </script>
 <script data-goatcounter="https://fukuoka-juken.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
