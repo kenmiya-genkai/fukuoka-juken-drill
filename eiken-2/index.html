@@ -1079,7 +1079,7 @@ function renderWritingHome(box){
    +'<div class="template"><b>要約の型</b>：テーマ文 → メリット（First / Also）→ However, デメリット → 結論。自分の意見は書かない。本文の丸写しではなく言い換える。</div>'
    +'<div class="template"><b>意見英作文の型</b>：I agree/disagree that ... . → First, 理由1. For example, ... . → Second, 理由2. → For these reasons, I believe ... .（4段落・80〜100語）</div>'
    +'<div class="template"><b>使える表現</b>：As a result, / In addition, / On the other hand, / For instance, / It is important to ... / play an important role in ... / lead to ... / deal with ... / in order to ... / be responsible for ...</div></div>'
-   +'<div class="qcard" style="margin-top:14px"><h3 style="margin-top:0">自己チェック（採点の観点）</h3><ul class="guide" style="margin:8px 0 0 18px;padding:0;font-size:14px"><li><b>内容</b>：テーマ・メリット・デメリット（要約）／意見と理由2つ（英作文）が入っているか</li><li><b>構成</b>：First / Second / However / Therefore で流れが分かるか</li><li><b>語い</b>：同じ語の繰り返しを言い換えられているか</li><li><b>文法</b>：主語と動詞、時制、単数・複数が合っているか</li></ul><p class="hint">書いたら「添削用にコピー」してなぎに送ると、この4観点で添削します。量をこなしたい日は外部の<a href="https://apps.studystudio.jp/writing-review/summary-review/questions/grade-2" target="_blank" rel="noopener">要約予想問題23選（AI採点つき・外部）</a>もどうぞ。</p></div>'
+   +'<div class="qcard" style="margin-top:14px"><h3 style="margin-top:0">自己チェック（採点の観点）</h3><ul class="guide" style="margin:8px 0 0 18px;padding:0;font-size:14px"><li><b>内容</b>：テーマ・メリット・デメリット（要約）／意見と理由2つ（英作文）が入っているか</li><li><b>構成</b>：First / Second / However / Therefore で流れが分かるか</li><li><b>語い</b>：同じ語の繰り返しを言い換えられているか</li><li><b>文法</b>：主語と動詞、時制、単数・複数が合っているか</li></ul><p class="hint">書いたら「ルール採点」で即時チェック、「AI採点」でGeminiの採点（準備中表示の間は未接続）、「添削用にコピー」してなぎに送ると、この4観点で添削します。量をこなしたい日は外部の<a href="https://apps.studystudio.jp/writing-review/summary-review/questions/grade-2" target="_blank" rel="noopener">要約予想問題23選（AI採点つき・外部）</a>もどうぞ。</p></div>'
    +'<div class="setlist"><button class="navbtn" onclick="openWritingList(\'summary\')"><strong>要約 練習（6題）</strong><span>45〜55語・メリット/デメリット型</span></button>'
    +'<button class="navbtn" onclick="openWritingList(\'opinion\')"><strong>意見英作文 練習（6題）</strong><span>80〜100語・頻出トピック＋POINTS付き</span></button></div>';
 }
@@ -1102,9 +1102,13 @@ function openWriting(kind,i){
       : '<div class="qtext">TOPIC: '+esc(s.topic)+'</div><p class="hint">POINTS: '+s.points.join(' / ')+'（使わなくてもよい）。意見と理由2つを80〜100語で。</p>')
    +'<textarea class="input" id="w-text" placeholder="ここに英語で書いてください" oninput="updateWordCount('+target[0]+','+target[1]+')"></textarea>'
    +'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="wordcount" id="w-count">0 words（目安 '+target[0]+'〜'+target[1]+'語）</span></div>'
-   +'<div class="actions" style="flex-wrap:wrap"><button class="btn" style="width:auto" onclick="copyForCorrection()">添削用にコピーする</button>'
+   +'<div class="actions" style="flex-wrap:wrap"><button class="btn" style="width:auto" onclick="ruleScore()">ルール採点する</button>'
+   +'<button class="btn" style="width:auto" onclick="aiScore()">AI採点する</button>'
+   +'<button class="btn secondary" style="width:auto" onclick="copyForCorrection()">添削用にコピーする</button>'
    +'<button class="btn secondary" style="width:auto" onclick="document.getElementById(\'w-model\').classList.toggle(\'show\')">模範解答を見る</button></div>'
    +'<p class="hint" id="w-copied"></p>'
+   +'<div class="explain" id="w-rule"></div>'
+   +'<div class="explain" id="w-ai"></div>'
    +'<div class="explain" id="w-model"><b>模範解答（'+s.modelWords+'語）</b><br><span class="passage" style="font-size:15.5px">'+esc(s.model).replace(/\n/g,'<br>')+'</span><br><br>'+esc(kind==='summary'?s.points:s.note)+'</div>'
    +'<div class="actions"><button class="btn secondary" onclick="openWritingList(\''+kind+'\')">課題一覧へ</button></div></div>';
   startElapsed('w-timer');
@@ -1116,6 +1120,158 @@ function updateWordCount(min,max){
   el.textContent=n+' words（目安 '+min+'〜'+max+'語）';
   el.className='wordcount'+(n>=min&&n<=max?' ok':'');
 }
+
+// ===== ライティング採点（ルール採点＋AI採点受け口） =====
+// AI採点の中継サーバー（Cloudflare Worker）のURL。デプロイ後にここへ1か所だけ入れる。
+// 空の間は「準備中」表示になる。APIキーは絶対にここへ書かない（Worker側のシークレットに置く）。
+const AI_RELAY_URL = "";
+
+const CONNECTORS = [
+  ["however","逆接"],["on the other hand","逆接"],["in contrast","逆接"],["although","逆接"],["though","逆接"],["but","逆接"],
+  ["therefore","結果"],["as a result","結果"],["consequently","結果"],["so","結果"],
+  ["for example","例示"],["for instance","例示"],["such as","例示"],
+  ["in addition","追加"],["also","追加"],["moreover","追加"],["furthermore","追加"],
+  ["first","順序"],["second","順序"],["finally","順序"],["in conclusion","結論"],["for these reasons","結論"],
+  ["because","理由"],["in order to","目的"],["in fact","強調"],["especially","強調"]
+];
+const STOPWORDS = new Set(("the a an and or but if of to in on for with as by at from is are was were be been being it its this that these those i you he she we they my your his her our their me him us them do does did have has had will would can could should may might not no than then there here what when where who how all any some more most other into about over after before between through during each").split(" "));
+
+function analyzeWriting(text, kind){
+  const target = kind==="summary" ? [45,55] : [80,100];
+  const words = text.trim() ? text.trim().split(/\s+/) : [];
+  const n = words.length;
+  const sentences = text.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean);
+  const paragraphs = text.split(/\n\s*\n|\n/).map(x=>x.trim()).filter(Boolean);
+  const lower = " " + text.toLowerCase().replace(/[^a-z' ]/g," ") + " ";
+  const found = [], cats = new Set();
+  CONNECTORS.forEach(([phrase,cat])=>{
+    if(lower.includes(" "+phrase+" ") || lower.includes(" "+phrase+",")){ found.push(phrase); cats.add(cat); }
+  });
+  const freq = {};
+  words.map(w=>w.toLowerCase().replace(/[^a-z'-]/g,"")).filter(w=>w.length>2 && !STOPWORDS.has(w))
+    .forEach(w=>{ freq[w]=(freq[w]||0)+1; });
+  const repeatLimit = kind==="summary" ? 3 : 4;
+  const repeated = Object.entries(freq).filter(([,c])=>c>=repeatLimit).sort((a,b)=>b[1]-a[1]);
+  const starters = sentences.map(x=>(x.split(/\s+/)[0]||"").toLowerCase().replace(/[^a-z]/g,""));
+  const starterFreq = {};
+  starters.forEach(w=>{ if(w) starterFreq[w]=(starterFreq[w]||0)+1; });
+  const monoStarters = Object.entries(starterFreq).filter(([,c])=>c>=3);
+  const errors = [];
+  if(text.trim() && !/[.!?]["')\]]?\s*$/.test(text.trim())) errors.push("最後の文にピリオド（.）がありません。");
+  sentences.forEach((sent,i)=>{
+    const first = sent.replace(/^["'(\[]+/,"").charAt(0);
+    if(first && first===first.toLowerCase() && /[a-z]/.test(first)) errors.push((i+1)+"文目の文頭が小文字です。大文字で始めましょう。");
+  });
+  if(/\bi\b/.test(text)) errors.push("一人称の i は大文字 I にしましょう。");
+  if(/ {2,}/.test(text)) errors.push("スペースが2つ続いている所があります。");
+  const consec = text.toLowerCase().match(/\b([a-z]+)\s+\1\b/);
+  if(consec) errors.push("同じ単語「"+consec[1]+"」が続けて2回出ています。打ち間違いを確認しましょう。");
+  if(!/[A-Z]/.test(text) && n>0) errors.push("大文字が1つもありません。文頭と固有名詞は大文字にしましょう。");
+  const uniq = new Set(words.map(w=>w.toLowerCase().replace(/[^a-z'-]/g,"")).filter(Boolean)).size;
+  const ttr = n ? uniq/n : 0;
+  const longWords = words.filter(w=>w.replace(/[^A-Za-z]/g,"").length>=8).length;
+  const avgSent = sentences.length ? n/sentences.length : 0;
+
+  const clamp = v => Math.max(0, Math.min(4, Math.round(v)));
+  const hints = {content:[], structure:[], vocab:[], grammar:[]};
+  // 内容
+  let content = 4;
+  if(n<target[0]){ content -= (target[0]-n>15?2:1); hints.content.push("語数が目安（"+target[0]+"〜"+target[1]+"語）より少ないです。理由や具体例を1つ足しましょう。"); }
+  if(n>target[1]){ content -= (n-target[1]>15?2:1); hints.content.push("語数が目安（"+target[0]+"〜"+target[1]+"語）を超えています。要らない文を削りましょう。"); }
+  if(kind==="summary"){
+    if(!found.includes("however") && !found.includes("on the other hand")){ content-=1; hints.content.push("要約ではデメリット側を However, / On the other hand, で入れると内容がそろいます。"); }
+    if(sentences.length<3){ content-=1; hints.content.push("文が少なめです。テーマ→メリット→デメリット→結論の流れを意識しましょう。"); }
+  } else {
+    if(!/\b(i agree|i disagree|i think|i believe)\b/i.test(text)){ content-=1; hints.content.push("最初の文で自分の意見（I agree / I disagree / I think ...）をはっきり書きましょう。"); }
+    if(!found.includes("first") || !found.includes("second")){ content-=1; hints.content.push("理由を First, / Second, の2つに分けると、理由2つが伝わりやすくなります。"); }
+  }
+  if(!hints.content.length) hints.content.push("語数と入れるべき要素はそろっています。");
+  // 構成
+  let structure = 1 + Math.min(2, cats.size>=3?2:cats.size) + (kind==="opinion" && paragraphs.length>=3 ? 1 : kind==="summary" && sentences.length>=3 ? 1 : 0);
+  if(found.length===0) hints.structure.push("接続表現がありません。However, / For example, / Therefore, などを入れて流れを作りましょう。");
+  else if(cats.size<3) hints.structure.push("接続表現は「"+found.join(" / ")+"」。逆接・例示・結果など種類を増やすと流れが分かりやすくなります。");
+  else hints.structure.push("接続表現（"+found.join(" / ")+"）で流れが作れています。");
+  if(kind==="opinion" && paragraphs.length<3) hints.structure.push("段落が少なめです。意見→理由1→理由2→結論で改行すると読みやすくなります。");
+  // 語い
+  let vocab = 2 + (ttr>=0.65?1:0) + (longWords>=Math.max(2,n*0.08)?1:0) - (repeated.length?1:0);
+  if(repeated.length) hints.vocab.push("「"+repeated.map(([w,c])=>w+"（"+c+"回）").join("、")+"」が繰り返されています。言い換え（類義語・代名詞）を試しましょう。");
+  if(monoStarters.length) hints.vocab.push("文頭が「"+monoStarters.map(([w,c])=>w+"（"+c+"回）").join("、")+"」で単調です。接続表現や副詞で始め方を変えましょう。");
+  if(!hints.vocab.length) hints.vocab.push("語の繰り返しは目立ちません。");
+  // 文法（基本ミスのみ）
+  let grammar = 4 - Math.min(3, errors.length);
+  if(avgSent>28){ grammar-=1; hints.grammar.push("1文が長めです（平均"+Math.round(avgSent)+"語）。文を分けるとミスが減ります。"); }
+  if(errors.length) hints.grammar.push(...errors);
+  if(!hints.grammar.length) hints.grammar.push("大文字・ピリオドなどの基本ミスは見つかりませんでした（文法の細部はAI採点か添削で確認）。");
+  return { n, target, sentences:sentences.length, paragraphs:paragraphs.length, found,
+    scores:{content:clamp(content), structure:clamp(structure), vocab:clamp(vocab), grammar:clamp(grammar)}, hints };
+}
+
+function scoreHtml(title, scores, hints, note){
+  const labels = {content:"内容", structure:"構成", vocab:"語い", grammar:"文法"};
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  let h = "<b>"+esc(title)+"　合計 "+total+" / 16（目安）</b><br>";
+  ["content","structure","vocab","grammar"].forEach(k=>{
+    h += "<br><b>"+labels[k]+" "+scores[k]+" / 4</b>";
+    (hints[k]||[]).forEach(t=>{ h += "<br>・"+esc(t); });
+  });
+  if(note) h += "<br><br><span style='color:var(--muted)'>"+esc(note)+"</span>";
+  return h;
+}
+
+function ruleScore(){
+  const text = document.getElementById("w-text").value.trim();
+  const box = document.getElementById("w-rule");
+  if(!text){ alert("まず英文を書いてください。"); return; }
+  const r = analyzeWriting(text, writingState.kind);
+  box.innerHTML = scoreHtml("ルール採点（"+r.n+"語・"+r.sentences+"文・"+r.paragraphs+"段落）", r.scores, r.hints,
+    "これは語数・接続表現・繰り返し・基本ミスだけを見る機械的な目安です。本番の採点ではありません。内容の正確さや文法の細部はAI採点・添削で確認してください。");
+  box.classList.add("show");
+  if(typeof logStudy==="function") logStudy("ライティング採点",1);
+}
+
+async function aiScore(retry){
+  const text = document.getElementById("w-text").value.trim();
+  const box = document.getElementById("w-ai");
+  if(!text){ alert("まず英文を書いてください。"); return; }
+  if(!AI_RELAY_URL){
+    box.innerHTML = "<b>AI採点は準備中です。</b><br>中継サーバーの設定が終わるまでは、ルール採点と「添削用にコピー」が使えます。";
+    box.classList.add("show");
+    return;
+  }
+  const s = writingState.item, kind = writingState.kind;
+  const task = kind==="summary" ? "英検2級・要約（45〜55語）\n課題文:\n"+s.passage
+                                 : "英検2級・意見英作文（80〜100語）\nTOPIC: "+s.topic+"\nPOINTS: "+s.points.join(" / ");
+  box.innerHTML = "AI採点中です…（数秒かかります）";
+  box.classList.add("show");
+  try{
+    const headers = {"Content-Type":"application/json"};
+    const pass = localStorage.getItem("eiken-ai-passcode");
+    if(pass) headers["X-Drill-Passcode"] = pass;
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), 45000);
+    const res = await fetch(AI_RELAY_URL, {method:"POST", headers, signal:ctrl.signal,
+      body: JSON.stringify({kind, task, answer:text})});
+    clearTimeout(timer);
+    if(res.status===401 && !retry){
+      const p = prompt("AI採点の合言葉を入力してください");
+      if(p){ localStorage.setItem("eiken-ai-passcode", p); return aiScore(true); }
+      throw new Error("unauthorized");
+    }
+    if(!res.ok) throw new Error("status "+res.status);
+    const data = await res.json();
+    const hints = {content:[data.feedback&&data.feedback.content||""].filter(Boolean),
+                   structure:[data.feedback&&data.feedback.structure||""].filter(Boolean),
+                   vocab:[data.feedback&&data.feedback.vocab||""].filter(Boolean),
+                   grammar:[data.feedback&&data.feedback.grammar||""].filter(Boolean)};
+    let h = scoreHtml("AI採点（Gemini）", data.scores, hints, "AIの採点は目安です。本番の採点とは異なる場合があります。");
+    if(data.revised) h += "<br><br><b>直した文例</b><br><span class='passage' style='font-size:15.5px'>"+esc(data.revised).replace(/\n/g,"<br>")+"</span>";
+    box.innerHTML = h;
+    if(typeof logStudy==="function") logStudy("ライティングAI採点",1);
+  }catch(e){
+    box.innerHTML = "<b>AI採点に接続できませんでした。</b><br>AI採点は準備中か、無料枠の上限に達している可能性があります。ルール採点と「添削用にコピー」は使えます。";
+  }
+}
+
 function copyForCorrection(){
   const s=writingState.item, kind=writingState.kind;
   const text=document.getElementById('w-text').value.trim();
