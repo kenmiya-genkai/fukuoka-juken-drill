@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英検5級ドリル</title>
+<meta name="description" content="英検5級レベルのオリジナル問題ドリル。ことば・文法、会話、ならびかえ、よみもの、リスニング、単語帳。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#0d2b33;color:#eef7f8;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:#a9c6cc;font-size:14px;margin:0 0 20px}
+h2{font-size:20px;margin:24px 0 12px}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.player{background:#143a44;border:2px solid #24505c;border-radius:18px;padding:16px;text-align:left;color:inherit;font-size:20px;cursor:pointer;width:100%}
+.player.sel{border-color:#35c4e8;background:#17424f}
+.player small{display:block;color:#a9c6cc;font-size:13px;margin-top:6px;line-height:1.5}
+.rename{margin-top:10px;background:none;border:1px solid #3a6a76;color:#cfe8ec;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.big{display:block;width:100%;background:#35c4e8;color:#06222b;border:none;border-radius:20px;padding:22px;font-size:22px;font-weight:700;cursor:pointer;margin:8px 0 4px;text-align:left}
+.big small{display:block;font-size:14px;font-weight:400;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#143a44;border:1px solid #24505c;border-radius:18px;padding:18px;color:inherit;text-align:left;cursor:pointer;font-size:19px;font-weight:700;width:100%}
+.card small{display:block;color:#a9c6cc;font-size:13px;font-weight:400;margin-top:6px;line-height:1.5}
+.card:disabled{opacity:.45;cursor:default}
+.icon{display:inline-flex;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px}
+.back{background:none;border:1px solid #3a6a76;color:#cfe8ec;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer;margin-bottom:16px}
+.qmeta{color:#a9c6cc;font-size:14px;margin-bottom:8px}
+.qtext{font-size:21px;line-height:1.7;background:#143a44;border-radius:18px;padding:20px;white-space:pre-wrap}
+.choices{display:grid;gap:10px;margin-top:16px}
+.choice{background:#17424f;border:2px solid #2b5a68;color:inherit;border-radius:14px;padding:16px;font-size:18px;text-align:left;cursor:pointer;width:100%}
+.choice.correct{border-color:#3ddc84;background:#14402e}
+.choice.wrong{border-color:#ff6b6b;background:#40201f}
+.choice:disabled{cursor:default;opacity:.92}
+.result{margin-top:16px;background:#102f38;border-radius:16px;padding:16px;line-height:1.7;font-size:16px;display:none}
+.stamp{font-size:34px;font-weight:800}
+.next{display:none;width:100%;background:#35c4e8;color:#06222b;border:none;border-radius:16px;padding:18px;font-size:19px;font-weight:700;cursor:pointer;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:#17424f;border:2px solid #2b5a68;color:inherit;border-radius:999px;padding:10px 16px;font-size:17px;cursor:pointer}
+.chip.used{opacity:.3;cursor:default}
+.answerline{min-height:56px;background:#102f38;border:2px dashed #2b5a68;border-radius:14px;padding:14px;font-size:19px;margin-top:14px;line-height:1.6}
+.listenbtn{display:block;width:100%;background:#3ddc84;color:#06281a;border:none;border-radius:16px;padding:18px;font-size:19px;font-weight:700;cursor:pointer;margin-top:14px}
+input[type=search]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #2b5a68;background:#102f38;color:inherit;font-size:17px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.fbtn{background:#143a44;border:1px solid #2b5a68;color:#cfe8ec;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.fbtn.sel{background:#35c4e8;color:#06222b;font-weight:700}
+.toggle{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font-size:15px}
+.toggle label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.word{background:#143a44;border:1px solid #24505c;border-radius:16px;padding:16px;margin-bottom:10px}
+.word .w{font-size:22px;font-weight:700}
+.word .m{color:#ffd166;font-size:16px;margin-top:2px}
+.word .e{color:#a9c6cc;font-size:15px;margin-top:6px;line-height:1.6}
+.word .cat{float:right;color:#7fa8b1;font-size:12px}
+.known{margin-top:10px;background:none;border:1px solid #3a6a76;color:#cfe8ec;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.known.on{background:#3ddc84;color:#06281a;font-weight:700;border-color:#3ddc84}
+footer{color:#7fa8b1;font-size:13px;margin-top:32px;line-height:1.7}
+.score{font-size:44px;font-weight:800;text-align:center;margin:16px 0}
+.reviewitem{background:#143a44;border-radius:14px;padding:14px;margin-bottom:10px;line-height:1.7;font-size:15px;white-space:pre-wrap}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.card{font-size:17px;padding:14px}.qtext{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+/* 英検5級レベル（中1前半くらい）のオリジナル問題。過去問の転載はありません。 */
+/* q: [id, category, prompt, choices, answerIndex, explanation, translation, script?] */
+const QUESTIONS=[
+["f01","fill","I ___ a student.",["am","is","are","be"],0,"I のあとは am です。","私は生徒です。"],
+["f02","fill","She ___ tennis every Sunday.",["play","plays","playing","played yesterday"],1,"主語が She のとき、動詞に s がつきます。","彼女は毎週日曜日にテニスをします。"],
+["f03","fill","___ you like cats?",["Does","Do","Is","Are"],1,"you への質問は Do you ...? です。","あなたは猫が好きですか。"],
+["f04","fill","He can ___ very fast.",["runs","run","running","ran"],1,"can のあとは動詞の原形です。","彼はとても速く走れます。"],
+["f05","fill","This is ___ apple.",["a","an","the book","some"],1,"母音で始まる語の前は an です。","これはりんごです。"],
+["f06","fill","We go to school ___ bus.",["by","on foot","with","at"],0,"乗り物では by bus と言います。","私たちはバスで学校へ行きます。"],
+["f07","fill","My father ___ at a hospital.",["work","works","working","workes"],1,"主語が三人称単数なので works です。","父は病院で働いています。"],
+["f08","fill","___ is your birthday? — It is in May.",["Where","When","Who","How many"],1,"時期を聞くときは When です。","あなたの誕生日はいつですか。— 5月です。"],
+["f09","fill","I have two ___ .",["dog","dogs","doges","a dog"],1,"two のあとは複数形 dogs です。","私は犬を2匹飼っています。"],
+["f10","fill","Look at ___ . She is my sister.",["she","her","hers","she is"],1,"前置詞 at のあとは her です。","彼女を見て。私の姉です。"],
+["f11","fill","Yesterday I ___ to the park.",["go","goes","went","going"],2,"yesterday があるので過去形 went です。","昨日、私は公園へ行きました。"],
+["f12","fill","There ___ three books on the desk.",["is","are","be","am"],1,"three books は複数なので are です。","机の上に本が3冊あります。"],
+["f13","fill","He is good ___ soccer.",["at","in","on","to"],0,"be good at 〜 で「〜が得意」です。","彼はサッカーが得意です。"],
+["f14","fill","Please ___ the door.",["opens","open","opening","opened"],1,"Please のあとは動詞の原形です。","ドアを開けてください。"],
+["f15","fill","She speaks English very ___ .",["good","well","nice","happy"],1,"動詞 speaks を説明するのは well です。","彼女はとても上手に英語を話します。"],
+["f16","fill","___ bag is this? — It is mine.",["Who","Whose","What time","How"],1,"持ち主を聞くときは Whose です。","これは誰のかばんですか。— 私のです。"],
+["f17","fill","I get up ___ six every morning.",["in","at","on","to"],1,"時刻の前は at です。","私は毎朝6時に起きます。"],
+["f18","fill","They ___ not at home now.",["is","am","are","be"],2,"They のあとは are です。","彼らは今、家にいません。"],
+["f19","fill","Do you have ___ brothers?",["any","some time","a","much"],0,"疑問文では any を使います。","あなたには兄弟がいますか。"],
+["f20","fill","This book is ___ than that one.",["interesting","more interesting","most interesting","interestinger"],1,"than がある比較では more interesting です。","この本はあの本よりおもしろいです。"],
+["d01","dialogue","A: How are you?\nB: ___",["I am fine, thank you.","I am twelve.","It is sunny.","Yes, I do."],0,"How are you? には I am fine. と答えます。","A：元気ですか。 B：元気です、ありがとう。"],
+["d02","dialogue","A: What time is it?\nB: ___",["It is Monday.","It is three o'clock.","I am three.","In the morning."],1,"時刻を聞かれたら It's 〜 o'clock. です。","A：何時ですか。 B：3時です。"],
+["d03","dialogue","A: Where do you live?\nB: ___",["I live in a small town.","I am a student.","By bus.","At seven."],0,"Where には場所で答えます。","A：どこに住んでいますか。 B：小さな町に住んでいます。"],
+["d04","dialogue","A: Can you swim?\nB: ___",["Yes, I can.","Yes, I am.","No, I don't swim yesterday.","I swim tomorrow."],0,"Can you ...? には Yes, I can. です。","A：泳げますか。 B：はい、泳げます。"],
+["d05","dialogue","A: Thank you very much.\nB: ___",["You are welcome.","Good night.","See you.","I am sorry."],0,"お礼には You're welcome. です。","A：どうもありがとう。 B：どういたしまして。"],
+["d06","dialogue","A: How many cats do you have?\nB: ___",["I have two.","I am two.","It is two o'clock.","On Sunday."],0,"How many には数で答えます。","A：猫を何匹飼っていますか。 B：2匹です。"],
+["d07","dialogue","A: Is this your pen?\nB: ___",["Yes, it is.","Yes, I do.","No, I am not pen.","It is a pen shop."],0,"Is this ...? には Yes, it is. です。","A：これはあなたのペンですか。 B：はい、そうです。"],
+["d08","dialogue","A: What do you want for lunch?\nB: ___",["I want rice and soup.","At school.","With my friend.","Yesterday."],0,"What do you want? には食べ物で答えます。","A：昼ごはんに何がほしいですか。 B：ごはんとスープがほしいです。"],
+["d09","dialogue","A: Excuse me. Where is the station?\nB: ___",["Go straight and turn left.","I am fine.","It is five.","Yes, please."],0,"道案内では Go straight. などと言います。","A：すみません、駅はどこですか。 B：まっすぐ行って左に曲がってください。"],
+["d10","dialogue","A: Let's play soccer after school.\nB: ___",["That sounds fun.","I am soccer.","No, it is not.","At three o'clock is."],0,"提案への賛成は That sounds fun. です。","A：放課後サッカーしよう。 B：楽しそうだね。"],
+["o01","order","ならびかえて文を作ろう",["I","like","apples","."],null,"I like apples. の順です。","私はりんごが好きです。"],
+["o02","order","ならびかえて文を作ろう",["She","is","my","friend","."],null,"She is my friend. の順です。","彼女は私の友だちです。"],
+["o03","order","ならびかえて文を作ろう",["Do","you","play","the piano","?"],null,"Do you play the piano? の順です。","あなたはピアノを弾きますか。"],
+["o04","order","ならびかえて文を作ろう",["He","gets up","at","six","."],null,"He gets up at six. の順です。","彼は6時に起きます。"],
+["o05","order","ならびかえて文を作ろう",["We","go","to school","by bus","."],null,"We go to school by bus. の順です。","私たちはバスで学校へ行きます。"],
+["o06","order","ならびかえて文を作ろう",["This","is","a","big","dog","."],null,"This is a big dog. の順です。","これは大きな犬です。"],
+["o07","order","ならびかえて文を作ろう",["Can","you","help","me","?"],null,"Can you help me? の順です。","手伝ってくれますか。"],
+["o08","order","ならびかえて文を作ろう",["I","want","some","water","."],null,"I want some water. の順です。","水がほしいです。"],
+["o09","order","ならびかえて文を作ろう",["They","are","playing","in the park","."],null,"They are playing in the park. の順です。","彼らは公園で遊んでいます。"],
+["o10","order","ならびかえて文を作ろう",["What","is","your","name","?"],null,"What is your name? の順です。","あなたの名前は何ですか。"],
+["o11","order","ならびかえて文を作ろう",["My mother","cooks","dinner","every day","."],null,"My mother cooks dinner every day. の順です。","母は毎日夕食を作ります。"],
+["o12","order","ならびかえて文を作ろう",["There","is","a cat","under the chair","."],null,"There is a cat under the chair. の順です。","いすの下に猫がいます。"],
+["r01","reading","Yuki has a dog. Its name is Pochi. Yuki walks with Pochi every morning.\n\nWhat does Yuki do every morning?",["She walks with her dog.","She cooks breakfast.","She reads a book.","She plays tennis."],0,"every morning の文に walks with Pochi とあります。","ユキは犬を飼っています。名前はポチです。ユキは毎朝ポチと散歩します。"],
+["r02","reading","Tom likes soccer. He plays soccer on Saturdays. On Sundays, he studies English at home.\n\nWhen does Tom play soccer?",["On Sundays","On Saturdays","Every day","At home"],1,"plays soccer on Saturdays とあります。","トムはサッカーが好きです。土曜日にサッカーをします。日曜日は家で英語を勉強します。"],
+["r03","reading","Aya goes to school by bike. Her school is near her house. It takes five minutes.\n\nHow does Aya go to school?",["By bus","On foot","By bike","By train"],2,"by bike と書かれています。","アヤは自転車で学校へ行きます。学校は家の近くで、5分かかります。"],
+["r04","reading","Daichi's family has four people. His father is a teacher. His mother works at a shop. His sister is ten years old.\n\nHow many people are in Daichi's family?",["Three","Four","Five","Ten"],1,"has four people とあります。","ダイチの家族は4人です。父は先生、母は店で働き、妹は10歳です。"],
+["r05","reading","It is rainy today. Sora cannot play outside. She reads a book in her room.\n\nWhy does Sora read a book in her room?",["Because it is sunny.","Because it is rainy.","Because she is hungry.","Because she likes school."],1,"雨で外で遊べないからです。","今日は雨です。ソラは外で遊べません。部屋で本を読みます。"],
+["r06","reading","The library opens at nine. It closes at six. Many students study there after school.\n\nWhat time does the library close?",["At nine","At six","After school","In the morning"],1,"closes at six とあります。","図書館は9時に開き、6時に閉まります。多くの生徒が放課後そこで勉強します。"],
+["r07","reading","Mika wants a new bag. She goes to a shop with her mother. She buys a blue bag.\n\nWhat color is Mika's new bag?",["Red","Blue","Green","Black"],1,"buys a blue bag とあります。","ミカは新しいかばんがほしいです。母と店へ行き、青いかばんを買います。"],
+["r08","reading","Hiro can swim well. He swims in the sea in summer. In winter, he skis with his friends.\n\nWhat does Hiro do in winter?",["He swims in the sea.","He skis.","He studies.","He cooks."],1,"In winter, he skis とあります。","ヒロは泳ぐのが上手です。夏は海で泳ぎ、冬は友だちとスキーをします。"],
+["l01","listening","What time does the boy get up?",["At six","At seven","At eight","At nine"],1,"I get up at seven. と言っています。","ぼくは7時に起きます。","I get up at seven every morning."],
+["l02","listening","Where is the girl going?",["To school","To the park","To the library","To a shop"],2,"I am going to the library. です。","私は図書館へ行くところです。","I am going to the library to read books."],
+["l03","listening","What does the man want?",["Tea","Water","Juice","Milk"],0,"A cup of tea, please. です。","お茶を一杯ください。","A cup of tea, please."],
+["l04","listening","How many people are in the woman's family?",["Three","Four","Five","Six"],2,"five people と言っています。","私の家族は5人です。","There are five people in my family."],
+["l05","listening","What day is it today?",["Monday","Tuesday","Friday","Sunday"],2,"It is Friday today. です。","今日は金曜日です。","It is Friday today. We have a test."],
+["l06","listening","What is the boy doing?",["Reading","Cooking","Playing soccer","Sleeping"],2,"playing soccer と言っています。","彼は友だちとサッカーをしています。","He is playing soccer with his friends."],
+["l07","listening","How is the weather?",["Sunny","Rainy","Snowy","Windy"],1,"It is rainy. です。","雨が降っています。傘を持って行って。","It is rainy today. Take an umbrella."],
+["l08","listening","What does the girl like?",["Dogs","Cats","Birds","Fish"],1,"I like cats. です。","私は猫が好きです。2匹飼っています。","I like cats. I have two cats."],
+["l09","listening","Where is the book?",["On the desk","Under the chair","In the bag","By the door"],0,"on the desk と言っています。","本は机の上にあります。","The book is on the desk."],
+["l10","listening","What time does the train leave?",["At nine","At nine thirty","At ten","At ten thirty"],1,"at nine thirty です。","電車は9時30分に出ます。","The train leaves at nine thirty."],
+["l11","listening","What did the boy eat for breakfast?",["Rice","Bread","Cake","Salad"],1,"I ate bread. です。","朝ごはんにパンと卵を食べました。","I ate bread and an egg for breakfast."],
+["l12","listening","Can the woman play the piano?",["Yes, she can.","No, she cannot.","She is a teacher.","She likes music."],0,"Yes, I can play the piano. です。","はい、ピアノが弾けます。","Yes, I can play the piano very well."]
+];
+const WORDS=[["play", "遊ぶ・（スポーツを）する", "I play soccer on Sundays.", "動詞"], ["read", "読む", "She reads a book every night.", "動詞"], ["write", "書く", "Please write your name here.", "動詞"], ["speak", "話す", "He speaks English well.", "動詞"], ["listen", "聞く", "Listen to the teacher.", "動詞"], ["watch", "見る", "We watch TV after dinner.", "動詞"], ["cook", "料理する", "My mother cooks dinner.", "動詞"], ["wash", "洗う", "Wash your hands.", "動詞"], ["clean", "掃除する", "I clean my room on Saturdays.", "動詞"], ["help", "手伝う", "Can you help me?", "動詞"], ["visit", "訪れる", "We visit my grandmother in summer.", "動詞"], ["travel", "旅行する", "They travel by train.", "動詞"], ["study", "勉強する", "I study English every day.", "動詞"], ["teach", "教える", "She teaches math.", "動詞"], ["learn", "学ぶ", "We learn many things at school.", "動詞"], ["sing", "歌う", "He sings a song.", "動詞"], ["dance", "踊る", "They dance at the festival.", "動詞"], ["swim", "泳ぐ", "I can swim in the sea.", "動詞"], ["run", "走る", "The dog runs fast.", "動詞"], ["walk", "歩く", "I walk to school.", "動詞"], ["ride", "乗る", "She rides a bike.", "動詞"], ["drive", "運転する", "My father drives a car.", "動詞"], ["open", "開ける", "Open the window, please.", "動詞"], ["close", "閉める", "Close the door, please.", "動詞"], ["buy", "買う", "I buy a notebook.", "動詞"], ["sell", "売る", "This shop sells flowers.", "動詞"], ["make", "作る", "Let's make a cake.", "動詞"], ["take", "取る・持って行く", "Take this bag.", "動詞"], ["give", "あげる", "Give me some water.", "動詞"], ["see", "見る・会う", "I see a bird in the tree.", "動詞"], ["meet", "会う", "Nice to meet you.", "動詞"], ["call", "呼ぶ・電話する", "Call me tonight.", "動詞"], ["wait", "待つ", "Wait for me, please.", "動詞"], ["look", "見る", "Look at the sky.", "動詞"], ["use", "使う", "I use a pen.", "動詞"], ["like", "好きである", "I like cats.", "動詞"], ["school", "学校", "My school is near my house.", "名詞"], ["teacher", "先生", "Our teacher is kind.", "名詞"], ["student", "生徒", "She is a good student.", "名詞"], ["friend", "友だち", "He is my friend.", "名詞"], ["family", "家族", "My family has four people.", "名詞"], ["mother", "母", "My mother is a nurse.", "名詞"], ["father", "父", "My father works at a bank.", "名詞"], ["sister", "姉・妹", "My sister is ten years old.", "名詞"], ["brother", "兄・弟", "My brother likes baseball.", "名詞"], ["book", "本", "This book is interesting.", "名詞"], ["pen", "ペン", "I have a blue pen.", "名詞"], ["pencil", "鉛筆", "Use a pencil.", "名詞"], ["bag", "かばん", "My bag is heavy.", "名詞"], ["desk", "机", "The book is on the desk.", "名詞"], ["chair", "いす", "Sit on the chair.", "名詞"], ["room", "部屋", "My room is small.", "名詞"], ["house", "家", "Their house is big.", "名詞"], ["door", "ドア", "Open the door.", "名詞"], ["window", "窓", "Look out the window.", "名詞"], ["car", "車", "That car is new.", "名詞"], ["bus", "バス", "I go by bus.", "名詞"], ["train", "電車", "The train is fast.", "名詞"], ["bike", "自転車", "I ride a bike to school.", "名詞"], ["ball", "ボール", "Throw the ball.", "名詞"], ["dog", "犬", "The dog is cute.", "名詞"], ["cat", "猫", "The cat sleeps on the chair.", "名詞"], ["bird", "鳥", "A bird sings in the tree.", "名詞"], ["fish", "魚", "Fish swim in the sea.", "名詞"], ["flower", "花", "The flower is beautiful.", "名詞"], ["tree", "木", "There is a big tree in the park.", "名詞"], ["sea", "海", "The sea is blue.", "名詞"], ["mountain", "山", "We climb the mountain.", "名詞"], ["river", "川", "The river is long.", "名詞"], ["park", "公園", "Children play in the park.", "名詞"], ["shop", "店", "The shop opens at nine.", "名詞"], ["station", "駅", "The station is near here.", "名詞"], ["rice", "ごはん・米", "I eat rice every day.", "食べ物"], ["bread", "パン", "I ate bread for breakfast.", "食べ物"], ["egg", "卵", "She cooks an egg.", "食べ物"], ["milk", "牛乳", "Drink some milk.", "食べ物"], ["water", "水", "I want some water.", "食べ物"], ["tea", "お茶", "A cup of tea, please.", "食べ物"], ["juice", "ジュース", "Orange juice is sweet.", "食べ物"], ["apple", "りんご", "This apple is red.", "食べ物"], ["banana", "バナナ", "Monkeys like bananas.", "食べ物"], ["orange", "みかん・オレンジ", "I eat an orange.", "食べ物"], ["cake", "ケーキ", "The cake is delicious.", "食べ物"], ["soup", "スープ", "The soup is hot.", "食べ物"], ["salad", "サラダ", "We eat salad for lunch.", "食べ物"], ["chicken", "鶏肉", "I like chicken.", "食べ物"], ["meat", "肉", "He eats meat.", "食べ物"], ["vegetable", "野菜", "Eat vegetables every day.", "食べ物"], ["fruit", "果物", "Fruit is good for you.", "食べ物"], ["breakfast", "朝ごはん", "I have breakfast at seven.", "食べ物"], ["lunch", "昼ごはん", "We eat lunch at school.", "食べ物"], ["dinner", "夕ごはん", "Dinner is ready.", "食べ物"], ["salt", "塩", "Put some salt in the soup.", "食べ物"], ["sugar", "砂糖", "Sugar is sweet.", "食べ物"], ["cheese", "チーズ", "I like cheese on bread.", "食べ物"], ["noodle", "麺", "These noodles are hot.", "食べ物"], ["home", "家", "I am at home now.", "場所"], ["library", "図書館", "I read books in the library.", "場所"], ["hospital", "病院", "My mother works at a hospital.", "場所"], ["post office", "郵便局", "The post office is near the station.", "場所"], ["bank", "銀行", "The bank opens at nine.", "場所"], ["hotel", "ホテル", "We stay at a hotel.", "場所"], ["restaurant", "レストラン", "We eat at a restaurant.", "場所"], ["zoo", "動物園", "We see lions at the zoo.", "場所"], ["museum", "博物館", "The museum is interesting.", "場所"], ["beach", "浜辺", "We swim at the beach.", "場所"], ["island", "島", "This island is small.", "場所"], ["city", "都市", "Tokyo is a big city.", "場所"], ["town", "町", "I live in a small town.", "場所"], ["village", "村", "The village is quiet.", "場所"], ["airport", "空港", "The airport is far from here.", "場所"], ["market", "市場", "We buy fish at the market.", "場所"], ["garden", "庭", "Flowers grow in the garden.", "場所"], ["kitchen", "台所", "Mother is in the kitchen.", "場所"], ["bathroom", "浴室・トイレ", "The bathroom is over there.", "場所"], ["classroom", "教室", "Our classroom is bright.", "場所"], ["big", "大きい", "That is a big dog.", "形容詞"], ["small", "小さい", "This is a small box.", "形容詞"], ["new", "新しい", "I have a new bag.", "形容詞"], ["old", "古い・年を取った", "This house is old.", "形容詞"], ["young", "若い", "She is young.", "形容詞"], ["happy", "うれしい", "I am happy today.", "形容詞"], ["sad", "悲しい", "He looks sad.", "形容詞"], ["hot", "暑い・熱い", "It is hot today.", "形容詞"], ["cold", "寒い・冷たい", "The water is cold.", "形容詞"], ["warm", "暖かい", "Spring is warm.", "形容詞"], ["cool", "涼しい", "The evening is cool.", "形容詞"], ["fast", "速い", "This train is fast.", "形容詞"], ["slow", "遅い", "The bus is slow.", "形容詞"], ["easy", "簡単な", "This question is easy.", "形容詞"], ["difficult", "難しい", "Math is difficult for me.", "形容詞"], ["good", "良い", "You did a good job.", "形容詞"], ["bad", "悪い", "The weather is bad today.", "形容詞"], ["beautiful", "美しい", "The flower is beautiful.", "形容詞"], ["delicious", "おいしい", "This cake is delicious.", "形容詞"], ["busy", "忙しい", "I am busy today.", "形容詞"], ["today", "今日", "Today is Friday.", "時間"], ["tomorrow", "明日", "See you tomorrow.", "時間"], ["yesterday", "昨日", "I went to the park yesterday.", "時間"], ["morning", "朝", "Good morning.", "時間"], ["afternoon", "午後", "We play soccer in the afternoon.", "時間"], ["evening", "夕方", "Good evening.", "時間"], ["night", "夜", "Good night.", "時間"], ["week", "週", "I study five days a week.", "時間"], ["month", "月", "May is a warm month.", "時間"], ["year", "年", "I am twelve years old this year.", "時間"], ["Sunday", "日曜日", "We are free on Sunday.", "時間"], ["Monday", "月曜日", "School starts on Monday.", "時間"], ["get up", "起きる", "I get up at six.", "熟語・決まり文句"], ["go to bed", "寝る", "I go to bed at ten.", "熟語・決まり文句"], ["be good at", "〜が得意である", "She is good at English.", "熟語・決まり文句"], ["how many", "いくつ・何人", "How many cats do you have?", "熟語・決まり文句"], ["how much", "いくら", "How much is this bag?", "熟語・決まり文句"], ["a lot of", "たくさんの", "There are a lot of books.", "熟語・決まり文句"], ["every day", "毎日", "I study every day.", "熟語・決まり文句"], ["after school", "放課後", "We play after school.", "熟語・決まり文句"], ["on foot", "歩いて", "I go to school on foot.", "熟語・決まり文句"], ["by bus", "バスで", "We go by bus.", "熟語・決まり文句"], ["look at", "〜を見る", "Look at the picture.", "熟語・決まり文句"], ["listen to", "〜を聞く", "Listen to music.", "熟語・決まり文句"], ["wait for", "〜を待つ", "Wait for me.", "熟語・決まり文句"], ["come from", "〜出身である", "She comes from Canada.", "熟語・決まり文句"], ["go shopping", "買い物に行く", "Let's go shopping.", "熟語・決まり文句"], ["do homework", "宿題をする", "I do my homework after dinner.", "熟語・決まり文句"], ["take a bath", "お風呂に入る", "I take a bath at night.", "熟語・決まり文句"], ["have breakfast", "朝ごはんを食べる", "We have breakfast at seven.", "熟語・決まり文句"], ["a cup of", "一杯の", "A cup of tea, please.", "熟語・決まり文句"], ["a glass of", "一杯の（グラス）", "A glass of water, please.", "熟語・決まり文句"], ["in front of", "〜の前に", "The car is in front of the house.", "熟語・決まり文句"], ["next to", "〜のとなり", "The bank is next to the station.", "熟語・決まり文句"], ["over there", "あちらに", "The bathroom is over there.", "熟語・決まり文句"], ["thank you", "ありがとう", "Thank you very much.", "熟語・決まり文句"], ["excuse me", "すみません", "Excuse me, where is the station?", "熟語・決まり文句"], ["of course", "もちろん", "Of course, you can.", "熟語・決まり文句"], ["let's go", "行こう", "Let's go to the park.", "熟語・決まり文句"], ["be careful", "気をつけて", "Be careful on the road.", "熟語・決まり文句"], ["good luck", "がんばって・幸運を", "Good luck on your test!", "熟語・決まり文句"], ["see you", "またね", "See you tomorrow.", "熟語・決まり文句"], ["how about", "〜はどうですか", "How about some tea?", "熟語・決まり文句"], ["would like", "〜がほしい", "I would like some juice.", "熟語・決まり文句"]];
+const MODES={fill:["ことば・文法","空らんに合う言葉を選ぼう","📖","#35c4e8"],dialogue:["会話","会話のつづきを選ぼう","💬","#3ddc84"],order:["ならびかえ","言葉を並べて文を作ろう","🔢","#ffa07a"],reading:["よみもの","短い文を読んで答えよう","📚","#b388ff"],listening:["リスニング","音声を聞いて答えよう","🎧","#ffd166"]};
+const KEY="eiken5-drill-v1";
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!state||!state.players)state={current:0,players:[{name:"プレイヤー1",sessions:0,correct:0,total:0,wrong:[],known:[]},{name:"プレイヤー2",sessions:0,correct:0,total:0,wrong:[],known:[]}]};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function P(){return state.players[state.current]}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const app=document.getElementById("app");
+function home(){
+  const p=P();
+  const rate=p.total?Math.round(p.correct/p.total*100)+"%":"—";
+  app.innerHTML=`<h1>英検5級ドリル</h1><p class="sub">英検5級レベル（中1前半くらい）のオリジナル問題だよ</p>
+  <h2>きょうは だれが やる？</h2>
+  <div class="players">${state.players.map((pl,i)=>`<button class="player ${i===state.current?"sel":""}" onclick="selectPlayer(${i})">${esc(pl.name)}<small>${pl.sessions?pl.sessions+"回挑戦 ・ 正解率 "+(pl.total?Math.round(pl.correct/pl.total*100):0)+"%":"まだ記録なし"}<br>覚えた単語 ${pl.known.length} / ${WORDS.length}</small></button>`).join("")}</div>
+  <button class="rename" onclick="renamePlayer()">✏️ ${esc(p.name)} の名前を変える</button>
+  <h2>${esc(p.name)} のドリル（1回10問）</h2>
+  <button class="big" onclick="startQuiz('mix')">▶ まずはミックス10問<small>いろんな問題が混ざって出るよ。おすすめのスタート！</small></button>
+  <div class="grid" style="margin-top:12px">
+  ${Object.entries(MODES).map(([k,m])=>`<button class="card" onclick="startQuiz('${k}')"><span class="icon" style="background:${m[3]}">${m[2]}</span><br>${m[0]}<small>${m[1]}</small></button>`).join("")}
+  <button class="card" onclick="vocab()"><span class="icon" style="background:#ff8fab">📒</span><br>単語帳<small>出やすい単語と熟語 ${WORDS.length}語</small></button>
+  <button class="card" onclick="startQuiz('review')" ${p.wrong.length?"":"disabled"}><span class="icon" style="background:#ff6b6b">🔁</span><br>まちがえた問題の復習<small>${p.wrong.length?p.wrong.length+"問たまっているよ":"まだまちがえた問題はないよ"}</small></button>
+  </div>
+  <footer>記録・名前・「覚えた」チェックは、この端末の中に保存されます。問題はすべてオリジナルで、過去問の転載ではありません。</footer>`;
+  window.scrollTo(0,0);
+}
+function selectPlayer(i){state.current=i;save();home()}
+function renamePlayer(){const n=prompt("名前を入れてね",P().name);if(n&&n.trim()){P().name=n.trim().slice(0,12);save();home()}}
+let quiz=null;
+function startQuiz(mode){
+  let pool;
+  if(mode==="mix")pool=shuffle(QUESTIONS).slice(0,10);
+  else if(mode==="review")pool=shuffle(QUESTIONS.filter(q=>P().wrong.includes(q[0])));
+  else pool=shuffle(QUESTIONS.filter(q=>q[1]===mode)).slice(0,10);
+  if(!pool.length){home();return}
+  quiz={mode,pool,idx:0,correct:0,results:[]};
+  showQ();
+}
+function showQ(){
+  const q=quiz.pool[quiz.idx];
+  const modeName=quiz.mode==="mix"?"ミックス10問":quiz.mode==="review"?"復習":MODES[q[1]][0];
+  let body="";
+  if(q[1]==="listening"){
+    body=`<button class="listenbtn" id="listenBtn" onclick="speak()">🔊 音声を聞く</button><div class="qtext" style="margin-top:14px">${esc(q[2])}</div>`;
+  }else if(q[1]==="order"){
+    quiz.picked=[];
+    body=`<div class="qtext">${esc(q[2])}</div><div class="answerline" id="answerline">ここに並べた言葉が出るよ</div><div class="chips" id="chips">${shuffle(q[3].map((w,i)=>[w,i])).map(([w,i])=>`<button class="chip" id="chip${i}" onclick="pickChip(${i})">${esc(w)}</button>`).join("")}</div><button class="next" id="checkBtn" style="display:block" onclick="checkOrder()">こたえあわせ</button>`;
+  }else{
+    body=`<div class="qtext">${esc(q[2])}</div>`;
+  }
+  if(q[1]!=="order"){
+    body+=`<div class="choices">${q[3].map((c,i)=>`<button class="choice" id="choice${i}" onclick="answer(${i})">${esc(c)}</button>`).join("")}</div>`;
+  }
+  app.innerHTML=`<button class="back" onclick="home()">← メニューにもどる</button>
+  <div class="qmeta">${modeName} ・ ${quiz.idx+1} / ${quiz.pool.length} 問目 ・ ${esc(P().name)}</div>
+  ${body}
+  <div class="result" id="result"></div>
+  <button class="next" id="nextBtn" onclick="nextQ()">${quiz.idx+1<quiz.pool.length?"つぎの問題へ →":"結果を見る"}</button>`;
+  window.scrollTo(0,0);
+}
+function speak(){
+  const q=quiz.pool[quiz.idx];
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(q[7]);u.lang="en-US";u.rate=0.9;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+    document.getElementById("listenBtn").textContent="🔊 もう一度聞く";
+  }catch(e){alert("この端末では音声を再生できませんでした");}
+}
+function finishQ(ok,q,correctText){
+  const p=P();
+  if(ok){quiz.correct++;p.wrong=p.wrong.filter(id=>id!==q[0])}
+  else if(!p.wrong.includes(q[0]))p.wrong.push(q[0]);
+  quiz.results.push({q,ok});
+  save();
+  const r=document.getElementById("result");
+  r.style.display="block";
+  r.innerHTML=`<span class="stamp">${ok?"⭕":"❌"}</span> ${ok?"正解！":"おしい！" }<br>答え：<b>${esc(correctText)}</b><br>${esc(q[5])}<br><span style="color:#a9c6cc">${esc(q[6])}</span>${q[1]==="listening"?`<br><span style="color:#a9c6cc">音声：${esc(q[7])}</span>`:""}`;
+  document.getElementById("nextBtn").style.display="block";
+  const cb=document.getElementById("checkBtn");if(cb)cb.style.display="none";
+}
+function answer(i){
+  const q=quiz.pool[quiz.idx];
+  q[3].forEach((c,j)=>{const b=document.getElementById("choice"+j);b.disabled=true;if(j===q[4])b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+  finishQ(i===q[4],q,q[3][q[4]]);
+}
+function pickChip(i){
+  const q=quiz.pool[quiz.idx];
+  if(quiz.picked.includes(i))return;
+  quiz.picked.push(i);
+  document.getElementById("chip"+i).classList.add("used");
+  document.getElementById("answerline").textContent=quiz.picked.map(j=>q[3][j]).join(" ");
+}
+function checkOrder(){
+  const q=quiz.pool[quiz.idx];
+  if(quiz.picked.length<q[3].length){alert("全部の言葉を並べてね");return}
+  const ok=quiz.picked.every((v,i)=>v===i);
+  document.querySelectorAll(".chip").forEach(c=>c.disabled=true);
+  finishQ(ok,q,q[3].join(" "));
+}
+function nextQ(){
+  quiz.idx++;
+  if(quiz.idx<quiz.pool.length)showQ();else showResult();
+}
+function showResult(){
+  const p=P();
+  p.sessions++;p.correct+=quiz.correct;p.total+=quiz.pool.length;save();
+  const wrong=quiz.results.filter(r=>!r.ok);
+  app.innerHTML=`<button class="back" onclick="home()">← メニューにもどる</button>
+  <h1>結果</h1>
+  <div class="score">${quiz.correct} / ${quiz.pool.length} 問正解</div>
+  <p style="text-align:center">${quiz.correct===quiz.pool.length?"全問正解！すごい！🎉":quiz.correct>=quiz.pool.length*0.7?"よくできました！":"まちがえた問題を復習しよう"}</p>
+  ${wrong.length?`<h2>まちがえた問題</h2>${wrong.map(r=>`<div class="reviewitem">${esc(r.q[2])}\n答え：${esc(r.q[1]==="order"?r.q[3].join(" "):r.q[3][r.q[4]])}\n${esc(r.q[5])}</div>`).join("")}
+  <button class="big" onclick="startQuiz('review')">🔁 まちがえた${P().wrong.length}問を復習する</button>`:""}
+  <button class="next" style="display:block" onclick="home()">メニューにもどる</button>`;
+  window.scrollTo(0,0);
+}
+let vfilter="全部",vhide=false,vunknown=false,vsearch="";
+function vocab(){
+  const cats=["全部",...new Set(WORDS.map(w=>w[3]))];
+  const p=P();
+  let list=WORDS.filter(w=>(vfilter==="全部"||w[3]===vfilter)&&(!vunknown||!p.known.includes(w[0]))&&(w[0].toLowerCase().includes(vsearch)||w[1].includes(vsearch)));
+  app.innerHTML=`<button class="back" onclick="home()">← メニューにもどる</button>
+  <h1>単語帳</h1><p class="sub">5級で出やすい単語と熟語・決まり文句 ${WORDS.length}語 ・ ${esc(p.name)} は ${p.known.length}語覚えたよ</p>
+  <button class="big" onclick="startWordQuiz()">▶ 単語クイズ10問<small>意味を選んで答えよう</small></button>
+  <input type="search" placeholder="単語や意味で検索" value="${esc(vsearch)}" oninput="vsearch=this.value;vocabList()">
+  <div class="filters">${cats.map(c=>`<button class="fbtn ${c===vfilter?"sel":""}" onclick="vfilter='${c}';vocab()">${c}</button>`).join("")}</div>
+  <div class="toggle">
+    <label><input type="checkbox" ${vhide?"checked":""} onchange="vhide=this.checked;vocabList()"> 意味をかくして覚える</label>
+    <label><input type="checkbox" ${vunknown?"checked":""} onchange="vunknown=this.checked;vocab()"> まだ覚えていない単語だけ</label>
+  </div>
+  <div id="wordlist"></div>`;
+  vocabList();
+}
+function vocabList(){
+  const p=P();
+  let list=WORDS.filter(w=>(vfilter==="全部"||w[3]===vfilter)&&(!vunknown||!p.known.includes(w[0]))&&(w[0].toLowerCase().includes(vsearch.toLowerCase())||w[1].includes(vsearch)));
+  document.getElementById("wordlist").innerHTML=`<p class="sub">${list.length}語</p>`+list.map(w=>`<div class="word"><span class="cat">${esc(w[3])}</span><div class="w">${esc(w[0])}</div>${vhide?"":`<div class="m">${esc(w[1])}</div><div class="e">${esc(w[2])}</div>`}<button class="known ${p.known.includes(w[0])?"on":""}" onclick="toggleKnown('${esc(w[0]).replace(/'/g,"\\'")}')">${p.known.includes(w[0])?"✓ 覚えた":"覚えた"}</button></div>`).join("");
+}
+function toggleKnown(w){
+  const p=P();
+  p.known=p.known.includes(w)?p.known.filter(x=>x!==w):[...p.known,w];
+  save();vocab();
+}
+function startWordQuiz(){
+  const pool=shuffle(WORDS).slice(0,10).map(w=>{
+    const others=shuffle(WORDS.filter(x=>x[0]!==w[0])).slice(0,3);
+    const choices=shuffle([w[1],...others.map(x=>x[1])]);
+    return ["word:"+w[0],"fill",w[0]+" の意味は？",choices,choices.indexOf(w[1]),w[0]+" は「"+w[1]+"」です。",w[2]];
+  });
+  quiz={mode:"word",pool,idx:0,correct:0,results:[]};
+  showQWord();
+}
+function showQWord(){
+  const q=quiz.pool[quiz.idx];
+  app.innerHTML=`<button class="back" onclick="vocab()">← 単語帳にもどる</button>
+  <div class="qmeta">単語クイズ ・ ${quiz.idx+1} / ${quiz.pool.length} 問目 ・ ${esc(P().name)}</div>
+  <div class="qtext">${esc(q[2])}</div>
+  <div class="choices">${q[3].map((c,i)=>`<button class="choice" id="choice${i}" onclick="answerWord(${i})">${esc(c)}</button>`).join("")}</div>
+  <div class="result" id="result"></div>
+  <button class="next" id="nextBtn" onclick="nextQWord()">${quiz.idx+1<quiz.pool.length?"つぎの問題へ →":"結果を見る"}</button>`;
+  window.scrollTo(0,0);
+}
+function answerWord(i){
+  const q=quiz.pool[quiz.idx];
+  q[3].forEach((c,j)=>{const b=document.getElementById("choice"+j);b.disabled=true;if(j===q[4])b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+  const ok=i===q[4];
+  if(ok)quiz.correct++;
+  quiz.results.push({q,ok});
+  const r=document.getElementById("result");
+  r.style.display="block";
+  r.innerHTML=`<span class="stamp">${ok?"⭕":"❌"}</span> ${ok?"正解！":"おしい！"}<br>${esc(q[5])}<br><span style="color:#a9c6cc">例文：${esc(q[6])}</span>`;
+  document.getElementById("nextBtn").style.display="block";
+}
+function nextQWord(){
+  quiz.idx++;
+  if(quiz.idx<quiz.pool.length)showQWord();
+  else{
+    const p=P();p.sessions++;p.correct+=quiz.correct;p.total+=quiz.pool.length;save();
+    app.innerHTML=`<button class="back" onclick="vocab()">← 単語帳にもどる</button><h1>結果</h1><div class="score">${quiz.correct} / ${quiz.pool.length} 問正解</div><button class="big" onclick="startWordQuiz()">もう一度単語クイズ</button><button class="next" style="display:block" onclick="home()">メニューにもどる</button>`;
+  }
+}
+home();
+
+</script>
+</body>
+</html>
