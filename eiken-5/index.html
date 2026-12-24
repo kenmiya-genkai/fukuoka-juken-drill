@@ -177,7 +177,7 @@ function showQ(){
     body=`<button class="listenbtn" id="listenBtn" onclick="speak()">🔊 音声を聞く</button><div class="qtext" style="margin-top:14px">${esc(q[2])}</div>`;
   }else if(q[1]==="order"){
     quiz.picked=[];
-    body=`<div class="qtext">${esc(q[2])}</div><div class="answerline" id="answerline">ここに並べた言葉が出るよ</div><div class="chips" id="chips">${shuffle(q[3].map((w,i)=>[w,i])).map(([w,i])=>`<button class="chip" id="chip${i}" onclick="pickChip(${i})">${esc(w)}</button>`).join("")}</div><button class="next" id="checkBtn" style="display:block" onclick="checkOrder()">こたえあわせ</button>`;
+    body=`<div class="qtext">${esc(q[2])}<br><span style="font-size:15px;color:#a9c6cc">並べた言葉をタップすると戻せるよ</span></div><div class="answerline" id="answerline">ここに並べた言葉が出るよ</div><div style="display:flex;gap:10px;margin-top:10px"><button class="fbtn" id="undoBtn" onclick="undoChip()">↩ ひとつ戻す</button><button class="fbtn" id="clearBtn" onclick="clearChips()">ぜんぶ消す</button></div><div class="chips" id="chips">${shuffle(q[3].map((w,i)=>[w,i])).map(([w,i])=>`<button class="chip" id="chip${i}" onclick="pickChip(${i})">${esc(w)}</button>`).join("")}</div><button class="next" id="checkBtn" style="display:block" onclick="checkOrder()">こたえあわせ</button>`;
   }else{
     body=`<div class="qtext">${esc(q[2])}</div>`;
   }
@@ -219,18 +219,40 @@ function answer(i){
   q[3].forEach((c,j)=>{const b=document.getElementById("choice"+j);b.disabled=true;if(j===q[4])b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
   finishQ(i===q[4],q,q[3][q[4]]);
 }
-function pickChip(i){
+function renderPicked(){
   const q=quiz.pool[quiz.idx];
+  const line=document.getElementById("answerline");
+  if(!quiz.picked.length){line.textContent="ここに並べた言葉が出るよ";return}
+  line.innerHTML=quiz.picked.map(j=>`<button class="chip" style="margin:2px" onclick="removeChip(${j})">${esc(q[3][j])}</button>`).join(" ");
+}
+function pickChip(i){
   if(quiz.picked.includes(i))return;
   quiz.picked.push(i);
   document.getElementById("chip"+i).classList.add("used");
-  document.getElementById("answerline").textContent=quiz.picked.map(j=>q[3][j]).join(" ");
+  renderPicked();
+}
+function removeChip(i){
+  quiz.picked=quiz.picked.filter(j=>j!==i);
+  document.getElementById("chip"+i).classList.remove("used");
+  renderPicked();
+}
+function undoChip(){
+  const i=quiz.picked.pop();
+  if(i===undefined)return;
+  document.getElementById("chip"+i).classList.remove("used");
+  renderPicked();
+}
+function clearChips(){
+  quiz.picked.forEach(i=>document.getElementById("chip"+i).classList.remove("used"));
+  quiz.picked=[];
+  renderPicked();
 }
 function checkOrder(){
   const q=quiz.pool[quiz.idx];
   if(quiz.picked.length<q[3].length){alert("全部の言葉を並べてね");return}
   const ok=quiz.picked.every((v,i)=>v===i);
   document.querySelectorAll(".chip").forEach(c=>c.disabled=true);
+  ["undoBtn","clearBtn"].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=true});
   finishQ(ok,q,q[3].join(" "));
 }
 function nextQ(){
